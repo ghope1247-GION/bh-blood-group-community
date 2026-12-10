@@ -36,6 +36,7 @@ label{font-weight:bold;font-size:14px}
 footer{background:#102c4d;color:white;padding:30px;text-align:center;margin-top:40px}
 .small{font-size:13px;color:#65758a;line-height:1.6}
 a{color:var(--secondary)}
+.form-link{display:inline-block;margin:10px 0;cursor:pointer}
 @media(max-width:600px){.hero h1{font-size:30px}header{padding:16px}nav{gap:12px}}
 </style>
 </head>
@@ -86,15 +87,25 @@ a{color:var(--secondary)}
 <section id="login" class="form-box hidden">
 <h2>Member Login</h2><div id="loginMessage" aria-live="polite"></div>
 <form id="loginForm"><label>Email Address</label><input id="loginEmail" type="email" required autocomplete="email"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button class="primary full" type="submit">Login</button></form>
+<p><a class="form-link" onclick="showPage('forgot')">Forgot Password?</a></p>
 <p>New member? <a onclick="showPage('register')">Register here</a></p>
+</section>
+<section id="forgot" class="form-box hidden">
+<h2>Forgot Password</h2><div id="forgotMessage" aria-live="polite"></div>
+<form id="forgotForm"><label>Email Address</label><input id="forgotEmail" type="email" required autocomplete="email"><button class="primary full" type="submit">Send Recovery Link</button></form>
+<p class="small">We will send a password recovery link to the email address associated with your account.</p>
+<p><a onclick="showPage('login')">Return to Login</a></p>
+</section>
+<section id="resetPassword" class="form-box hidden">
+<h2>Set a New Password</h2><div id="resetMessage" aria-live="polite"></div>
+<form id="resetForm"><label>New Password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><label>Confirm New Password</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"><button class="primary full" type="submit">Update Password</button></form>
+<p class="small">Use at least 8 characters. After updating, return to Login and sign in with your new password.</p>
 </section>
 <section id="dashboard" class="container hidden">
 <h2 class="section-title">Member Dashboard</h2><div class="card"><h3 id="memberWelcome">Welcome</h3><p>BH Member ID: <strong id="memberId">Pending</strong></p><p>Verification Status: <strong id="memberStatus">Pending</strong></p><p>Blood Group: <strong id="memberBlood">Not available</strong></p><p class="small">Your private profile information is not displayed in the public directory.</p><button class="primary" onclick="logout()">Logout</button></div>
 </section>
 <footer><h3>BH Blood Group Community</h3><p>Connecting People. Building Awareness. Protecting Lives.</p><p class="small" style="color:#dce7f3">Tanzania | Non-commercial community initiative</p></footer>
 <script>
-// Use the Supabase project URL, NOT the /rest/v1/ endpoint.
-// Never place a service_role key in website code.
 const SUPABASE_URL = "https://gvkxlilqniedzzmdrfck.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_slmz-OVbNqQWzNPTLoDxRQ_tGdlJgQn";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("YOUR_");
@@ -109,7 +120,7 @@ function changeLanguage(){
  document.getElementById("languageBtn").textContent=currentLanguage==="en"?"Kiswahili":"English";
 }
 function showPage(page){
- ["home","about","education","register","login","dashboard"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==page));
+ ["home","about","education","register","login","forgot","resetPassword","dashboard"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==page));
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function message(id,text,type="success"){
@@ -123,6 +134,12 @@ function message(id,text,type="success"){
 function requireSupabase(){
  if(!sb){alert("Website configuration is incomplete. Please contact the website administrator.");return false;}
  return true;
+}
+function isRecoveryRedirect(){
+ return new URLSearchParams(window.location.search).get("reset-password")==="true";
+}
+function clearRecoveryUrl(){
+ window.history.replaceState({},document.title,window.location.pathname);
 }
 
 document.getElementById("registerForm").addEventListener("submit",async e=>{
@@ -141,20 +158,9 @@ document.getElementById("registerForm").addEventListener("submit",async e=>{
  submitButton.disabled=true;
  submitButton.textContent="Creating account...";
  try{
-  const {data,error}=await sb.auth.signUp({
-   email,password,
-   options:{data:{
-    full_name:fullName,
-    region,
-    district,
-    blood_group:bloodGroup,
-    consent_given:consentGiven
-   }}
-  });
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:fullName,region,district,blood_group:bloodGroup,consent_given:consentGiven}}});
   if(error)throw error;
-  message("registerMessage",data.session
-   ?"Account created. Your membership is pending verification."
-   :"Registration received. Check your email to confirm your account.");
+  message("registerMessage",data.session?"Account created. Your membership is pending verification.":"Registration received. Check your email to confirm your account.");
   form.reset();
  }catch(error){
   message("registerMessage",error.message||"Registration could not be completed. Please try again.","error");
@@ -182,11 +188,55 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
  }
 });
 
+document.getElementById("forgotForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!requireSupabase())return;
+ const form=e.currentTarget;
+ const button=form.querySelector('button[type="submit"]');
+ const email=document.getElementById("forgotEmail").value.trim();
+ button.disabled=true;
+ button.textContent="Sending...";
+ try{
+  const redirectTo=window.location.origin + window.location.pathname + "?reset-password=true";
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error)throw error;
+  message("forgotMessage","If an account exists for this email, a recovery link has been sent. Check your inbox and spam folder.");
+ }catch(error){
+  message("forgotMessage",error.message||"Could not send the recovery email. Please try again later.","error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Send Recovery Link";
+ }
+});
+
+document.getElementById("resetForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!requireSupabase())return;
+ const newPassword=document.getElementById("newPassword").value;
+ const confirmPassword=document.getElementById("confirmPassword").value;
+ const button=e.currentTarget.querySelector('button[type="submit"]');
+ if(newPassword.length<8){message("resetMessage","Password must contain at least 8 characters.","error");return;}
+ if(newPassword!==confirmPassword){message("resetMessage","The passwords do not match.","error");return;}
+ button.disabled=true;
+ button.textContent="Updating...";
+ try{
+  const {error}=await sb.auth.updateUser({password:newPassword});
+  if(error)throw error;
+  message("resetMessage","Password updated successfully. You can now return to Login and sign in with your new password.");
+  document.getElementById("resetForm").reset();
+  clearRecoveryUrl();
+  setTimeout(()=>showPage("login"),1800);
+ }catch(error){
+  message("resetMessage",error.message||"Password could not be updated. Request a new recovery link and try again.","error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Update Password";
+ }
+});
+
 async function loadDashboard(user){
  if(!sb||!user)return;
- const {data:profile,error}=await sb.from("profiles")
-  .select("member_id,verification_status,blood_group_id,full_name")
-  .eq("id",user.id).maybeSingle();
+ const {data:profile,error}=await sb.from("profiles").select("member_id,verification_status,blood_group_id,full_name").eq("id",user.id).maybeSingle();
  if(error||!profile){
   alert("Account signed in, but the member profile is not available yet. Contact the administrator.");
   return;
@@ -208,9 +258,20 @@ async function logout(){
  if(error){alert("Logout could not be completed. Please try again.");return;}
  showPage("home");
 }
+
 if(sb){
+ sb.auth.onAuthStateChange(async(event,session)=>{
+  if(event==="PASSWORD_RECOVERY" || (isRecoveryRedirect() && session)){
+   showPage("resetPassword");
+  }
+ });
  sb.auth.getSession().then(({data,error})=>{
-  if(!error&&data.session)loadDashboard(data.session.user);
+  if(error)return;
+  if(isRecoveryRedirect() && data.session){
+   showPage("resetPassword");
+  }else if(data.session){
+   loadDashboard(data.session.user);
+  }
  });
 }
 </script>
