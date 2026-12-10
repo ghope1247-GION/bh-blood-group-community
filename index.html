@@ -17,6 +17,7 @@ button{border:0;padding:12px 19px;border-radius:6px;cursor:pointer;font-weight:b
 button:disabled{opacity:.65;cursor:wait}
 .primary{background:var(--secondary);color:white}
 .secondary{background:white;color:var(--primary)}
+.danger{background:#a83232;color:white}
 .hero{padding:75px 8%;background:linear-gradient(120deg,#123c70,#087c78);color:white}
 .hero h1{font-size:42px;max-width:750px;margin:0 0 15px}
 .hero p{font-size:18px;line-height:1.7;max-width:650px}
@@ -37,6 +38,13 @@ footer{background:#102c4d;color:white;padding:30px;text-align:center;margin-top:
 .small{font-size:13px;color:#65758a;line-height:1.6}
 a{color:var(--secondary)}
 .form-link{display:inline-block;margin:10px 0;cursor:pointer}
+.table-wrap{overflow-x:auto;background:#fff;border-radius:10px;box-shadow:0 3px 14px #0000000b}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e5ebf1;font-size:14px}
+th{background:#edf3f8;color:var(--primary)}
+.status{font-weight:bold;text-transform:capitalize}
+.admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.admin-actions button{padding:10px 14px}
 @media(max-width:600px){.hero h1{font-size:30px}header{padding:16px}nav{gap:12px}}
 </style>
 </head>
@@ -104,6 +112,25 @@ a{color:var(--secondary)}
 <section id="dashboard" class="container hidden">
 <h2 class="section-title">Member Dashboard</h2><div class="card"><h3 id="memberWelcome">Welcome</h3><p>BH Member ID: <strong id="memberId">Pending</strong></p><p>Verification Status: <strong id="memberStatus">Pending</strong></p><p>Blood Group: <strong id="memberBlood">Not available</strong></p><p class="small">Your private profile information is not displayed in the public directory.</p><button class="primary" onclick="logout()">Logout</button></div>
 </section>
+<section id="adminDashboard" class="container hidden">
+<h2 class="section-title">BH COMMUNITY — Admin Dashboard</h2>
+<div class="cards">
+ <div class="card"><h3>Administrator</h3><p id="adminWelcome">Welcome</p><p>Admin ID: <strong id="adminMemberId">—</strong></p></div>
+ <div class="card"><h3>Pending Verification</h3><p style="font-size:30px;margin:8px 0"><strong id="pendingCount">0</strong></p><p class="small">Members waiting for review</p></div>
+ <div class="card"><h3>Member Records</h3><p style="font-size:30px;margin:8px 0"><strong id="totalCount">0</strong></p><p class="small">Profiles visible to administrators</p></div>
+</div>
+<div class="admin-actions">
+ <button class="primary" id="refreshMembersBtn" type="button" onclick="loadAdminMembers()">Refresh Members</button>
+ <button class="secondary" type="button" onclick="logout()">Logout</button>
+</div>
+<div id="adminMessage" aria-live="polite"></div>
+<h3 class="section-title">Member Verification</h3>
+<p class="small">This private administrative list is available only to authorized BH administrators. Public visitors must not see member names or personal details.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Member ID</th><th>Full Name</th><th>Region / District</th><th>Blood Group</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="adminMembersBody"><tr><td colspan="6">Loading member records...</td></tr></tbody>
+</table></div>
+</section>
 <footer><h3>BH Blood Group Community</h3><p>Connecting People. Building Awareness. Protecting Lives.</p><p class="small" style="color:#dce7f3">Tanzania | Non-commercial community initiative</p></footer>
 <script>
 const SUPABASE_URL = "https://gvkxlilqniedzzmdrfck.supabase.co";
@@ -112,6 +139,7 @@ const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.inc
 let sb = null;
 if (configured && window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentLanguage = "en";
+let currentUser = null;
 
 function changeLanguage(){
  currentLanguage=currentLanguage==="en"?"sw":"en";
@@ -120,7 +148,7 @@ function changeLanguage(){
  document.getElementById("languageBtn").textContent=currentLanguage==="en"?"Kiswahili":"English";
 }
 function showPage(page){
- ["home","about","education","register","login","forgot","resetPassword","dashboard"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==page));
+ ["home","about","education","register","login","forgot","resetPassword","dashboard","adminDashboard"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==page));
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function message(id,text,type="success"){
@@ -236,9 +264,19 @@ document.getElementById("resetForm").addEventListener("submit",async e=>{
 
 async function loadDashboard(user){
  if(!sb||!user)return;
- const {data:profile,error}=await sb.from("profiles").select("member_id,verification_status,blood_group_id,full_name").eq("id",user.id).maybeSingle();
+ currentUser=user;
+ const {data:profile,error}=await sb.from("profiles")
+  .select("member_id,verification_status,blood_group_id,full_name,role")
+  .eq("id",user.id).maybeSingle();
  if(error||!profile){
   alert("Account signed in, but the member profile is not available yet. Contact the administrator.");
+  return;
+ }
+ if(profile.role==="admin"){
+  document.getElementById("adminWelcome").textContent="Welcome, "+(profile.full_name||user.email);
+  document.getElementById("adminMemberId").textContent=profile.member_id||"Pending";
+  showPage("adminDashboard");
+  await loadAdminMembers();
   return;
  }
  let blood="Not available";
@@ -252,10 +290,98 @@ async function loadDashboard(user){
  document.getElementById("memberBlood").textContent=blood;
  showPage("dashboard");
 }
+
+async function loadAdminMembers(){
+ if(!sb||!currentUser)return;
+ const button=document.getElementById("refreshMembersBtn");
+ if(button)button.disabled=true;
+ const tbody=document.getElementById("adminMembersBody");
+ tbody.replaceChildren();
+ const loading=document.createElement("tr");
+ const loadingCell=document.createElement("td");
+ loadingCell.colSpan=6;
+ loadingCell.textContent="Loading member records...";
+ loading.appendChild(loadingCell);
+ tbody.appendChild(loading);
+ try{
+  const {data:profiles,error}=await sb.from("profiles")
+   .select("id,member_id,full_name,region,district,verification_status,blood_group_id,created_at")
+   .order("created_at",{ascending:false});
+  if(error)throw error;
+  const {data:groups,error:groupError}=await sb.from("blood_groups").select("id,group_name");
+  if(groupError)throw groupError;
+  const groupMap=new Map((groups||[]).map(g=>[String(g.id),g.group_name]));
+  const members=profiles||[];
+  const pending=members.filter(p=>(p.verification_status||"pending").toLowerCase()==="pending").length;
+  document.getElementById("pendingCount").textContent=String(pending);
+  document.getElementById("totalCount").textContent=String(members.length);
+  tbody.replaceChildren();
+  if(!members.length){
+   const row=document.createElement("tr");const cell=document.createElement("td");
+   cell.colSpan=6;cell.textContent="No member records found.";row.appendChild(cell);tbody.appendChild(row);return;
+  }
+  members.forEach(profile=>{
+   const row=document.createElement("tr");
+   const values=[
+    profile.member_id||"Pending",
+    profile.full_name||"Name not provided",
+    [profile.region,profile.district].filter(Boolean).join(" / ")||"—",
+    groupMap.get(String(profile.blood_group_id))||"—",
+    profile.verification_status||"pending"
+   ];
+   values.forEach((value,index)=>{
+    const cell=document.createElement("td");
+    cell.textContent=value;
+    if(index===4)cell.className="status";
+    row.appendChild(cell);
+   });
+   const actionCell=document.createElement("td");
+   if((profile.verification_status||"pending").toLowerCase()==="pending"){
+    const approve=document.createElement("button");
+    approve.type="button";approve.className="primary";approve.textContent="Verify";
+    approve.addEventListener("click",()=>verifyMember(profile.id,approve));
+    actionCell.appendChild(approve);
+   }else{
+    actionCell.textContent="—";
+   }
+   row.appendChild(actionCell);
+   tbody.appendChild(row);
+  });
+ }catch(error){
+  tbody.replaceChildren();
+  const row=document.createElement("tr");const cell=document.createElement("td");
+  cell.colSpan=6;cell.textContent="Could not load members: "+(error.message||"Please check admin permissions.");
+  row.appendChild(cell);tbody.appendChild(row);
+  message("adminMessage","Member list could not be loaded. Confirm that the admin profile and Supabase policies are configured correctly.","error");
+ }finally{
+  if(button)button.disabled=false;
+ }
+}
+
+async function verifyMember(memberProfileId,button){
+ if(!sb||!currentUser)return;
+ if(!confirm("Verify this member? Please confirm that the membership details have been reviewed."))return;
+ button.disabled=true;button.textContent="Saving...";
+ try{
+  const {error}=await sb.from("profiles").update({
+   verification_status:"verified",
+   verified_at:new Date().toISOString(),
+   verified_by:currentUser.id
+  }).eq("id",memberProfileId);
+  if(error)throw error;
+  message("adminMessage","Member successfully verified.");
+  await loadAdminMembers();
+ }catch(error){
+  message("adminMessage","Verification failed: "+(error.message||"Please try again."),"error");
+  button.disabled=false;button.textContent="Verify";
+ }
+}
+
 async function logout(){
  if(!sb)return;
  const {error}=await sb.auth.signOut();
  if(error){alert("Logout could not be completed. Please try again.");return;}
+ currentUser=null;
  showPage("home");
 }
 
