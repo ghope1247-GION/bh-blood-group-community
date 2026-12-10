@@ -4,7 +4,6 @@
   "name": "bh-blood-group-community",
   "compatibility_date": "2026-12-10",
   "assets": {
-    "directory": "./",
-    "binding": "ASSETS"
+    "directory": "./"
   }
 }
