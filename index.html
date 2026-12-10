@@ -1,438 +1,218 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BH Blood Group Community | Tanzania</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --primary:#123c70;
-  --secondary:#087c78;
-  --light:#f3f7fb;
-  --white:#fff;
-  --text:#243247;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--light);
-  color:var(--text);
-}
-header {
-  background:var(--primary);
-  color:white;
-  padding:18px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.logo {font-size:22px;font-weight:bold}
-nav {display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-nav a {color:white;text-decoration:none;cursor:pointer}
-button {
-  border:0;
-  padding:12px 19px;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight:bold;
-}
-.primary {background:var(--secondary);color:white}
-.secondary {background:white;color:var(--primary)}
-.hero {
-  padding:75px 8%;
-  background:linear-gradient(120deg,#123c70,#087c78);
-  color:white;
-}
-.hero h1 {font-size:42px;max-width:750px;margin:0 0 15px}
-.hero p {font-size:18px;line-height:1.7;max-width:650px}
-.container {max-width:1100px;margin:auto;padding:35px 20px}
-.section-title {color:var(--primary)}
-.cards {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-.card {
-  background:white;
-  padding:24px;
-  border-radius:12px;
-  box-shadow:0 3px 14px #0000000b;
-}
-.card h3 {color:var(--primary)}
-.form-box {
-  background:white;
-  max-width:500px;
-  margin:35px auto;
-  padding:28px;
-  border-radius:12px;
-  box-shadow:0 3px 18px #00000012;
-}
-input,select {
-  width:100%;
-  padding:13px;
-  margin:8px 0 16px;
-  border:1px solid #ccd5df;
-  border-radius:6px;
-  font-size:15px;
-}
-label {font-weight:bold;font-size:14px}
-.full {width:100%}
-.hidden {display:none!important}
-.notice {padding:12px;border-radius:6px;margin:12px 0}
-.error {background:#ffe9e9;color:#9b2020}
-.success {background:#e4f7ed;color:#17683d}
-footer {
-  background:#102c4d;
-  color:white;
-  padding:30px;
-  text-align:center;
-  margin-top:40px;
-}
-.small {font-size:13px;color:#65758a;line-height:1.6}
-a {color:var(--secondary)}
-@media(max-width:600px) {
-  .hero h1 {font-size:30px}
-  header {padding:16px}
-  nav {gap:12px}
-}
+:root{--primary:#123c70;--secondary:#087c78;--light:#f3f7fb;--white:#fff;--text:#243247}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text)}
+header{background:var(--primary);color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:bold}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;cursor:pointer}
+button{border:0;padding:12px 19px;border-radius:6px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.65;cursor:wait}
+.primary{background:var(--secondary);color:white}
+.secondary{background:white;color:var(--primary)}
+.hero{padding:75px 8%;background:linear-gradient(120deg,#123c70,#087c78);color:white}
+.hero h1{font-size:42px;max-width:750px;margin:0 0 15px}
+.hero p{font-size:18px;line-height:1.7;max-width:650px}
+.container{max-width:1100px;margin:auto;padding:35px 20px}
+.section-title{color:var(--primary)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;padding:24px;border-radius:12px;box-shadow:0 3px 14px #0000000b}
+.card h3{color:var(--primary)}
+.form-box{background:white;max-width:500px;margin:35px auto;padding:28px;border-radius:12px;box-shadow:0 3px 18px #00000012}
+input,select{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #ccd5df;border-radius:6px;font-size:15px}
+label{font-weight:bold;font-size:14px}
+.full{width:100%}
+.hidden{display:none!important}
+.notice{padding:12px;border-radius:6px;margin:12px 0}
+.error{background:#ffe9e9;color:#9b2020}
+.success{background:#e4f7ed;color:#17683d}
+footer{background:#102c4d;color:white;padding:30px;text-align:center;margin-top:40px}
+.small{font-size:13px;color:#65758a;line-height:1.6}
+a{color:var(--secondary)}
+@media(max-width:600px){.hero h1{font-size:30px}header{padding:16px}nav{gap:12px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">BH COMMUNITY</div>
-  <nav>
-    <a onclick="showPage('home')" data-en="Home" data-sw="Nyumbani">Home</a>
-    <a onclick="showPage('about')" data-en="About" data-sw="Kuhusu">About</a>
-    <a onclick="showPage('education')" data-en="Education" data-sw="Elimu">Education</a>
-    <button class="secondary" onclick="changeLanguage()" id="languageBtn">Kiswahili</button>
-    <button class="primary" onclick="showPage('login')" data-en="Member Login" data-sw="Ingia">Member Login</button>
-  </nav>
+<div class="logo">BH COMMUNITY</div>
+<nav>
+<a onclick="showPage('home')" data-en="Home" data-sw="Nyumbani">Home</a>
+<a onclick="showPage('about')" data-en="About" data-sw="Kuhusu">About</a>
+<a onclick="showPage('education')" data-en="Education" data-sw="Elimu">Education</a>
+<button class="secondary" onclick="changeLanguage()" id="languageBtn">Kiswahili</button>
+<button class="primary" onclick="showPage('login')" data-en="Member Login" data-sw="Ingia">Member Login</button>
+</nav>
 </header>
-
 <main id="home">
-  <section class="hero">
-    <h1 data-en="Connecting People. Building Awareness. Protecting Lives."
-        data-sw="Kuunganisha Watu. Kujenga Uelewa. Kulinda Maisha.">
-      Connecting People. Building Awareness. Protecting Lives.
-    </h1>
-    <p data-en="A community platform promoting blood group awareness, education and responsible connections across Tanzania."
-       data-sw="Jukwaa la jumuiya linalokuza uelewa wa makundi ya damu, elimu na mahusiano yenye uwajibikaji Tanzania nzima.">
-      A community platform promoting blood group awareness, education and responsible connections across Tanzania.
-    </p>
-    <button class="secondary" onclick="showPage('register')"
-      data-en="Join the Community" data-sw="Jiunge na Jumuiya">
-      Join the Community
-    </button>
-    <button class="primary" onclick="showPage('about')"
-      data-en="Learn More" data-sw="Jifunze Zaidi">Learn More</button>
-  </section>
-
-  <section class="container">
-    <h2 class="section-title" data-en="Our Main Objectives" data-sw="Malengo Yetu Makuu">Our Main Objectives</h2>
-    <div class="cards">
-      <div class="card">
-        <h3 data-en="Blood Group Awareness" data-sw="Uelewa wa Makundi ya Damu">Blood Group Awareness</h3>
-        <p data-en="Promoting reliable information about blood groups."
-           data-sw="Kukuza taarifa sahihi kuhusu makundi ya damu.">Promoting reliable information about blood groups.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="Community Membership" data-sw="Uanachama wa Jumuiya">Community Membership</h3>
-        <p data-en="Connecting members through a responsible national community."
-           data-sw="Kuunganisha wanachama kupitia jumuiya ya kitaifa yenye uwajibikaji.">Connecting members through a responsible national community.</p>
-      </div>
-      <div class="card">
-        <h3 data-en="Donation Awareness" data-sw="Uhamasishaji wa Uchangiaji Damu">Donation Awareness</h3>
-        <p data-en="Supporting awareness and collaboration with authorized blood services."
-           data-sw="Kusaidia uhamasishaji na ushirikiano na huduma zilizoidhinishwa za damu.">Supporting awareness and collaboration with authorized blood services.</p>
-      </div>
-    </div>
-  </section>
+<section class="hero">
+<h1 data-en="Connecting People. Building Awareness. Protecting Lives." data-sw="Kuunganisha Watu. Kujenga Uelewa. Kulinda Maisha.">Connecting People. Building Awareness. Protecting Lives.</h1>
+<p data-en="A community platform promoting blood group awareness, education and responsible connections across Tanzania." data-sw="Jukwaa la jumuiya linalokuza uelewa wa makundi ya damu, elimu na mahusiano yenye uwajibikaji Tanzania nzima.">A community platform promoting blood group awareness, education and responsible connections across Tanzania.</p>
+<button class="secondary" onclick="showPage('register')" data-en="Join the Community" data-sw="Jiunge na Jumuiya">Join the Community</button>
+<button class="primary" onclick="showPage('about')" data-en="Learn More" data-sw="Jifunze Zaidi">Learn More</button>
+</section>
+<section class="container">
+<h2 class="section-title" data-en="Our Main Objectives" data-sw="Malengo Yetu Makuu">Our Main Objectives</h2>
+<div class="cards">
+<div class="card"><h3 data-en="Blood Group Awareness" data-sw="Uelewa wa Makundi ya Damu">Blood Group Awareness</h3><p data-en="Promoting reliable information about blood groups." data-sw="Kukuza taarifa sahihi kuhusu makundi ya damu.">Promoting reliable information about blood groups.</p></div>
+<div class="card"><h3 data-en="Community Membership" data-sw="Uanachama wa Jumuiya">Community Membership</h3><p data-en="Connecting members through a responsible national community." data-sw="Kuunganisha wanachama kupitia jumuiya ya kitaifa yenye uwajibikaji.">Connecting members through a responsible national community.</p></div>
+<div class="card"><h3 data-en="Donation Awareness" data-sw="Uhamasishaji wa Uchangiaji Damu">Donation Awareness</h3><p data-en="Supporting awareness and collaboration with authorized blood services." data-sw="Kusaidia uhamasishaji na ushirikiano na huduma zilizoidhinishwa za damu.">Supporting awareness and collaboration with authorized blood services.</p></div>
+</div>
+</section>
 </main>
-
-<section id="about" class="container hidden">
-  <h2 class="section-title">About BH Community</h2>
-  <div class="card">
-    <p>BH Blood Group Community is a proposed non-commercial community platform in Tanzania.</p>
-    <p>Our slogan: Connecting People. Building Awareness. Protecting Lives.</p>
-    <p>Membership is free. The community promotes education and responsible collaboration with authorized health institutions.</p>
-  </div>
-</section>
-
-<section id="education" class="container hidden">
-  <h2 class="section-title">Education Centre</h2>
-  <div class="card">
-    <h3>Understanding Blood Groups</h3>
-    <p>Learn about the ABO and Rh blood group systems through reliable educational information.</p>
-    <p>Blood transfusion decisions and compatibility testing must always be handled by qualified health professionals.</p>
-  </div>
-</section>
-
+<section id="about" class="container hidden"><h2 class="section-title">About BH Community</h2><div class="card"><p>BH Blood Group Community is a proposed non-commercial community platform in Tanzania.</p><p>Our slogan: Connecting People. Building Awareness. Protecting Lives.</p><p>Membership is free. The community promotes education and responsible collaboration with authorized health institutions.</p></div></section>
+<section id="education" class="container hidden"><h2 class="section-title">Education Centre</h2><div class="card"><h3>Understanding Blood Groups</h3><p>Learn about the ABO and Rh blood group systems through reliable educational information.</p><p>Blood transfusion decisions and compatibility testing must always be handled by qualified health professionals.</p></div></section>
 <section id="register" class="form-box hidden">
-  <h2>Create Your Account</h2>
-  <div id="registerMessage"></div>
-
-  <form id="registerForm">
-    <label>Full Name</label>
-    <input id="fullName" required maxlength="100" autocomplete="name">
-
-    <label>Email Address</label>
-    <input id="regEmail" type="email" required autocomplete="email">
-
-    <label>Password</label>
-    <input id="regPassword" type="password" minlength="8" required autocomplete="new-password">
-
-    <label>Region</label>
-    <input id="region" required maxlength="100">
-
-    <label>District</label>
-    <input id="district" required maxlength="100">
-
-    <label>Blood Group</label>
-    <select id="bloodGroup" required>
-      <option value="">Select blood group</option>
-      <option>A+</option><option>A-</option>
-      <option>B+</option><option>B-</option>
-      <option>AB+</option><option>AB-</option>
-      <option>O+</option><option>O-</option>
-    </select>
-
-    <label>
-      <input type="checkbox" id="consent" required style="width:auto">
-      I agree to the community privacy notice and data processing terms.
-    </label>
-
-    <p class="small">Registration is free. New accounts are subject to verification. Do not upload laboratory reports through this initial website.</p>
-
-    <button class="primary full" type="submit">Create Account</button>
-  </form>
-  <p>Already registered? <a onclick="showPage('login')">Login</a></p>
+<h2>Create Your Account</h2><div id="registerMessage" aria-live="polite"></div>
+<form id="registerForm">
+<label>Full Name</label><input id="fullName" required maxlength="100" autocomplete="name">
+<label>Email Address</label><input id="regEmail" type="email" required autocomplete="email">
+<label>Password</label><input id="regPassword" type="password" minlength="8" required autocomplete="new-password">
+<label>Region</label><input id="region" required maxlength="100">
+<label>District</label><input id="district" required maxlength="100">
+<label>Blood Group</label><select id="bloodGroup" required><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+<label><input type="checkbox" id="consent" required style="width:auto"> I agree to the community privacy notice and data processing terms.</label>
+<p class="small">Registration is free. New accounts are subject to verification. Do not upload laboratory reports through this initial website.</p>
+<button class="primary full" type="submit">Create Account</button>
+</form>
+<p>Already registered? <a onclick="showPage('login')">Login</a></p>
 </section>
-
 <section id="login" class="form-box hidden">
-  <h2>Member Login</h2>
-  <div id="loginMessage"></div>
-  <form id="loginForm">
-    <label>Email Address</label>
-    <input id="loginEmail" type="email" required autocomplete="email">
-
-    <label>Password</label>
-    <input id="loginPassword" type="password" required autocomplete="current-password">
-
-    <button class="primary full" type="submit">Login</button>
-  </form>
-  <p>New member? <a onclick="showPage('register')">Register here</a></p>
+<h2>Member Login</h2><div id="loginMessage" aria-live="polite"></div>
+<form id="loginForm"><label>Email Address</label><input id="loginEmail" type="email" required autocomplete="email"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button class="primary full" type="submit">Login</button></form>
+<p>New member? <a onclick="showPage('register')">Register here</a></p>
 </section>
-
 <section id="dashboard" class="container hidden">
-  <h2 class="section-title">Member Dashboard</h2>
-  <div class="card">
-    <h3 id="memberWelcome">Welcome</h3>
-    <p>BH Member ID: <strong id="memberId">Pending</strong></p>
-    <p>Verification Status: <strong id="memberStatus">Pending</strong></p>
-    <p>Blood Group: <strong id="memberBlood">Not available</strong></p>
-    <p class="small">Your private profile information is not displayed in the public directory.</p>
-    <button class="primary" onclick="logout()">Logout</button>
-  </div>
+<h2 class="section-title">Member Dashboard</h2><div class="card"><h3 id="memberWelcome">Welcome</h3><p>BH Member ID: <strong id="memberId">Pending</strong></p><p>Verification Status: <strong id="memberStatus">Pending</strong></p><p>Blood Group: <strong id="memberBlood">Not available</strong></p><p class="small">Your private profile information is not displayed in the public directory.</p><button class="primary" onclick="logout()">Logout</button></div>
 </section>
-
-<footer>
-  <h3>BH Blood Group Community</h3>
-  <p>Connecting People. Building Awareness. Protecting Lives.</p>
-  <p class="small" style="color:#dce7f3">Tanzania | Non-commercial community initiative</p>
-</footer>
-
+<footer><h3>BH Blood Group Community</h3><p>Connecting People. Building Awareness. Protecting Lives.</p><p class="small" style="color:#dce7f3">Tanzania | Non-commercial community initiative</p></footer>
 <script>
-// =====================================================
-// SUPABASE CONFIGURATION
-// Replace these two placeholders with your Supabase
-// Project URL and publishable/anon key.
-// Never use a service_role key in website code.
-// =====================================================
-
-const SUPABASE_URL = "https://gvkxlilqniedzzmdrfck.supabase.co/rest/v1/";
+// Use the Supabase project URL, NOT the /rest/v1/ endpoint.
+// Never place a service_role key in website code.
+const SUPABASE_URL = "https://gvkxlilqniedzzmdrfck.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_slmz-OVbNqQWzNPTLoDxRQ_tGdlJgQn";
-
-const configured =
-  SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("YOUR_") &&
-  !SUPABASE_ANON_KEY.includes("YOUR_");
-
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("YOUR_");
 let sb = null;
-if (configured) {
-  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-}
-
+if (configured && window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentLanguage = "en";
 
-function changeLanguage() {
-  currentLanguage = currentLanguage === "en" ? "sw" : "en";
-  document.documentElement.lang = currentLanguage;
+function changeLanguage(){
+ currentLanguage=currentLanguage==="en"?"sw":"en";
+ document.documentElement.lang=currentLanguage;
+ document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[currentLanguage];});
+ document.getElementById("languageBtn").textContent=currentLanguage==="en"?"Kiswahili":"English";
+}
+function showPage(page){
+ ["home","about","education","register","login","dashboard"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==page));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function message(id,text,type="success"){
+ const box=document.getElementById(id);
+ box.replaceChildren();
+ const item=document.createElement("div");
+ item.className="notice "+type;
+ item.textContent=String(text??"");
+ box.appendChild(item);
+}
+function requireSupabase(){
+ if(!sb){alert("Website configuration is incomplete. Please contact the website administrator.");return false;}
+ return true;
+}
 
-  document.querySelectorAll("[data-en]").forEach(el => {
-    el.textContent = el.dataset[currentLanguage];
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!requireSupabase())return;
+ const form=e.currentTarget;
+ const submitButton=form.querySelector('button[type="submit"]');
+ const fullName=document.getElementById("fullName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPassword").value;
+ const region=document.getElementById("region").value.trim();
+ const district=document.getElementById("district").value.trim();
+ const bloodGroup=document.getElementById("bloodGroup").value;
+ const consentGiven=document.getElementById("consent").checked;
+ if(!consentGiven){message("registerMessage","Please accept the privacy and data processing terms.","error");return;}
+ submitButton.disabled=true;
+ submitButton.textContent="Creating account...";
+ try{
+  const {data,error}=await sb.auth.signUp({
+   email,password,
+   options:{data:{
+    full_name:fullName,
+    region,
+    district,
+    blood_group:bloodGroup,
+    consent_given:consentGiven
+   }}
   });
-
-  document.getElementById("languageBtn").textContent =
-    currentLanguage === "en" ? "Kiswahili" : "English";
-}
-
-function showPage(page) {
-  ["home","about","education","register","login","dashboard"].forEach(id => {
-    document.getElementById(id).classList.toggle("hidden", id !== page);
-  });
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function message(id,text,type="success") {
-  document.getElementById(id).innerHTML =
-    `<div class="notice ${type}">${escapeHTML(text)}</div>`;
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function requireSupabase() {
-  if (!sb) {
-    alert("Website configuration is incomplete. Supabase settings must be added first.");
-    return false;
-  }
-  return true;
-}
-
-document.getElementById("registerForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  if (!requireSupabase()) return;
-
-  const fullName = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
-  const region = document.getElementById("region").value.trim();
-  const district = document.getElementById("district").value.trim();
-  const bloodGroup = document.getElementById("bloodGroup").value;
-
-  const {data:groups,error:groupError} = await sb
-    .from("blood_groups")
-    .select("id,group_name");
-
-  if (groupError) {
-    message("registerMessage","Could not load blood group information.","error");
-    return;
-  }
-
-  const selectedGroup = groups.find(g => g.group_name === bloodGroup);
-  if (!selectedGroup) {
-    message("registerMessage","Selected blood group was not found.","error");
-    return;
-  }
-
-  const {data,error} = await sb.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        region,
-        district,
-        blood_group_id: selectedGroup.id,
-        consent_given: true
-      }
-    }
-  });
-
-  if (error) {
-    message("registerMessage",error.message,"error");
-    return;
-  }
-
-  message(
-    "registerMessage",
-    data.session
-      ? "Account created. Your membership is pending verification."
-      : "Registration received. Check your email to confirm your account."
-  );
-
-  e.target.reset();
+  if(error)throw error;
+  message("registerMessage",data.session
+   ?"Account created. Your membership is pending verification."
+   :"Registration received. Check your email to confirm your account.");
+  form.reset();
+ }catch(error){
+  message("registerMessage",error.message||"Registration could not be completed. Please try again.","error");
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent="Create Account";
+ }
 });
 
-document.getElementById("loginForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  if (!requireSupabase()) return;
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  const {data,error} = await sb.auth.signInWithPassword({email,password});
-
-  if (error) {
-    message("loginMessage",error.message,"error");
-    return;
-  }
-
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!requireSupabase())return;
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const submitButton=e.currentTarget.querySelector('button[type="submit"]');
+ submitButton.disabled=true;
+ try{
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error)throw error;
   await loadDashboard(data.user);
+ }catch(error){
+  message("loginMessage",error.message||"Login could not be completed. Please try again.","error");
+ }finally{
+  submitButton.disabled=false;
+ }
 });
 
-async function loadDashboard(user) {
-  if (!sb || !user) return;
-
-  const {data:profile,error} = await sb
-    .from("profiles")
-    .select("member_id,verification_status,blood_group_id,full_name")
-    .eq("id",user.id)
-    .maybeSingle();
-
-  if (error || !profile) {
-    alert("Account signed in, but the member profile is not available yet. Contact the administrator.");
-    return;
-  }
-
-  let blood = "Not available";
-  if (profile.blood_group_id) {
-    const {data:group} = await sb
-      .from("blood_groups")
-      .select("group_name")
-      .eq("id",profile.blood_group_id)
-      .maybeSingle();
-    if (group) blood = group.group_name;
-  }
-
-  document.getElementById("memberWelcome").textContent =
-    "Welcome, " + (profile.full_name || user.email);
-
-  document.getElementById("memberId").textContent =
-    profile.member_id || "Pending";
-
-  document.getElementById("memberStatus").textContent =
-    profile.verification_status || "Pending";
-
-  document.getElementById("memberBlood").textContent = blood;
-
-  showPage("dashboard");
+async function loadDashboard(user){
+ if(!sb||!user)return;
+ const {data:profile,error}=await sb.from("profiles")
+  .select("member_id,verification_status,blood_group_id,full_name")
+  .eq("id",user.id).maybeSingle();
+ if(error||!profile){
+  alert("Account signed in, but the member profile is not available yet. Contact the administrator.");
+  return;
+ }
+ let blood="Not available";
+ if(profile.blood_group_id){
+  const {data:group}=await sb.from("blood_groups").select("group_name").eq("id",profile.blood_group_id).maybeSingle();
+  if(group)blood=group.group_name;
+ }
+ document.getElementById("memberWelcome").textContent="Welcome, "+(profile.full_name||user.email);
+ document.getElementById("memberId").textContent=profile.member_id||"Pending";
+ document.getElementById("memberStatus").textContent=profile.verification_status||"Pending";
+ document.getElementById("memberBlood").textContent=blood;
+ showPage("dashboard");
 }
-
-async function logout() {
-  if (!sb) return;
-  await sb.auth.signOut();
-  showPage("home");
+async function logout(){
+ if(!sb)return;
+ const {error}=await sb.auth.signOut();
+ if(error){alert("Logout could not be completed. Please try again.");return;}
+ showPage("home");
 }
-
-if (configured) {
-  sb.auth.getSession().then(({data}) => {
-    if (data.session) loadDashboard(data.session.user);
-  });
+if(sb){
+ sb.auth.getSession().then(({data,error})=>{
+  if(!error&&data.session)loadDashboard(data.session.user);
+ });
 }
 </script>
-
 </body>
 </html>
