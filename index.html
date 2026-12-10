@@ -110,7 +110,22 @@ th{background:#edf3f8;color:var(--primary)}
 <p class="small">Use at least 8 characters. After updating, return to Login and sign in with your new password.</p>
 </section>
 <section id="dashboard" class="container hidden">
-<h2 class="section-title">Member Dashboard</h2><div class="card"><h3 id="memberWelcome">Welcome</h3><p>BH Member ID: <strong id="memberId">Pending</strong></p><p>Verification Status: <strong id="memberStatus">Pending</strong></p><p>Blood Group: <strong id="memberBlood">Not available</strong></p><p class="small">Your private profile information is not displayed in the public directory.</p><button class="primary" onclick="logout()">Logout</button></div>
+<h2 class="section-title">Member Dashboard</h2>
+<div class="card">
+ <h3 id="memberWelcome">Welcome</h3>
+ <p>BH Member ID: <strong id="memberId">Pending</strong></p>
+ <p>Verification Status: <strong id="memberStatus">Pending</strong></p>
+ <p>Blood Group: <strong id="memberBlood">Not available</strong></p>
+ <p class="small">Your private profile information is not displayed in the community directory.</p>
+</div>
+<h2 class="section-title">Blood Group Community Directory</h2>
+<p class="small">Number of verified members in each blood group. Names and personal details are kept private.</p>
+<div id="bloodDirectoryMessage" aria-live="polite"></div>
+<div class="cards" id="bloodDirectory"><div class="card">Loading blood group directory...</div></div>
+<div class="admin-actions">
+ <button class="primary" type="button" onclick="loadBloodDirectory()">Refresh Directory</button>
+ <button class="secondary" type="button" onclick="logout()">Logout</button>
+</div>
 </section>
 <section id="adminDashboard" class="container hidden">
 <h2 class="section-title">BH COMMUNITY — Admin Dashboard</h2>
@@ -289,6 +304,50 @@ async function loadDashboard(user){
  document.getElementById("memberStatus").textContent=profile.verification_status||"Pending";
  document.getElementById("memberBlood").textContent=blood;
  showPage("dashboard");
+ await loadBloodDirectory();
+}
+
+async function loadBloodDirectory(){
+ const container=document.getElementById("bloodDirectory");
+ const messageBox=document.getElementById("bloodDirectoryMessage");
+ if(!sb||!currentUser||!container||!messageBox)return;
+ container.replaceChildren();
+ messageBox.replaceChildren();
+ const loading=document.createElement("div");
+ loading.className="card";
+ loading.textContent="Loading blood group directory...";
+ container.appendChild(loading);
+ try{
+  const {data,error}=await sb.from("public_blood_group_directory")
+   .select("blood_group,member_count");
+  if(error)throw error;
+  const groups=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+  const counts=new Map((data||[]).map(item=>[item.blood_group,Number(item.member_count)||0]));
+  container.replaceChildren();
+  groups.forEach(group=>{
+   const card=document.createElement("div");
+   card.className="card";
+   const heading=document.createElement("h3");
+   heading.textContent=group;
+   const count=document.createElement("p");
+   count.style.fontSize="30px";
+   count.style.fontWeight="bold";
+   count.style.margin="8px 0";
+   count.textContent=String(counts.get(group)||0);
+   const label=document.createElement("p");
+   label.className="small";
+   label.textContent="Verified members";
+   card.append(heading,count,label);
+   container.appendChild(card);
+  });
+ }catch(error){
+  container.replaceChildren();
+  const notice=document.createElement("div");
+  notice.className="notice error";
+  notice.textContent="Could not load the blood group directory. Please refresh and try again.";
+  container.appendChild(notice);
+  console.error("Blood group directory error:",error);
+ }
 }
 
 async function loadAdminMembers(){
