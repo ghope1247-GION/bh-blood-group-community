@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bh-blood-group-community.ghope1247.workers.dev/sitemap.xml
