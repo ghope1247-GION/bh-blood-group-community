@@ -10,7 +10,21 @@
 <style>
 :root{--primary:#123c70;--secondary:#087c78;--light:#f3f7fb;--white:#fff;--text:#243247;--muted:#64748b;--accent:#e64b5d}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--light);color:var(--text)}header{position:sticky;top:0;z-index:50;background:rgba(13,48,88,.97);backdrop-filter:blur(14px);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 8px 28px #071d3620}.logo{font-size:22px;font-weight:800;letter-spacing:.4px}.logo span{color:#68d4c7}nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}nav a{color:#eef6ff;text-decoration:none;cursor:pointer;font-size:14px;font-weight:650;transition:color .2s}nav a:hover{color:#7de0d3}button{border:0;padding:12px 19px;border-radius:8px;cursor:pointer;font-weight:bold;transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-1px);box-shadow:0 8px 18px #071d3620}button:disabled{opacity:.65;cursor:wait}.primary{background:var(--secondary);color:white}.secondary{background:white;color:var(--primary)}.danger{background:#a83232;color:white}.hero{position:relative;overflow:hidden;min-height:570px;padding:86px 7%;background:radial-gradient(circle at 82% 22%,#1b817e 0,transparent 28%),linear-gradient(118deg,#0c2c52 0%,#123c70 55%,#087c78 100%);color:white;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;gap:40px}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}.hero:before{width:520px;height:520px;right:-120px;top:-170px}.hero:after{width:390px;height:390px;right:-55px;top:-105px}.hero-copy,.hero-art{position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #ffffff38;background:#ffffff12;border-radius:999px;color:#d8fff8;font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#6ee7d2;box-shadow:0 0 0 5px #6ee7d225}.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.06;letter-spacing:-1.8px;max-width:760px;margin:24px 0 18px}.hero h1 em{font-style:normal;color:#83e2d4}.hero p{font-size:17px;line-height:1.8;max-width:610px;color:#e0edf8;margin:0 0 28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-actions button{padding:15px 22px}.hero-note{font-size:12px;color:#c7d9e9;margin-top:20px}.hero-art{min-height:350px;display:flex;align-items:center;justify-content:center}.hero-brand-mark{width:min(100%,390px);min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffffff35;border-radius:28px;background:linear-gradient(145deg,#ffffff18,#ffffff08);box-shadow:0 22px 55px #061d3628;letter-spacing:2px}.hero-brand-mark span{font-size:clamp(76px,12vw,132px);line-height:.95;font-weight:900;color:#fff;letter-spacing:-5px}.hero-brand-mark strong{font-size:clamp(20px,3vw,30px);color:#83e2d4;letter-spacing:5px;margin-top:14px}.container{max-width:1160px;margin:auto;padding:76px 24px}.section-kicker{color:var(--secondary);font-size:12px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}.section-title{color:var(--primary);font-size:clamp(27px,3vw,39px);line-height:1.15;letter-spacing:-.7px;margin:0 0 14px}.section-lead{color:var(--muted);font-size:16px;line-height:1.8;max-width:720px;margin:0 0 30px}.stats-strip{max-width:1050px;margin:-38px auto 0;position:relative;z-index:5;padding:0 22px}.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:white;border-radius:18px;box-shadow:0 18px 55px #123c7018;padding:26px 12px}.stat{text-align:center;padding:8px 18px;border-right:1px solid #e7edf3}.stat:last-child{border:0}.stat strong{display:block;color:var(--primary);font-size:30px;letter-spacing:-1px}.stat span{font-size:12px;color:var(--muted);font-weight:700}.learning-choice{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}.learning-choice h4{margin:0 0 6px;font-size:1rem}.learning-choice p{margin:0 0 10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.card{background:white;padding:26px;border-radius:16px;box-shadow:0 8px 30px #123c700d;border:1px solid #e9eff5}.card h3{color:var(--primary);margin-top:10px}.card p{color:var(--muted);line-height:1.7}.feature-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#e8f6f4;color:var(--secondary);font-size:22px;font-weight:900}.mission-band{background:#eaf3f8}.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}.mission-panel{background:linear-gradient(145deg,#123c70,#087c78);color:white;border-radius:20px;padding:34px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.mission-panel h3{font-size:27px;line-height:1.2;margin:14px 0}.mission-panel p{color:#e1f2f3;line-height:1.8}.value-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.value-item{background:white;border:1px solid #e6edf3;border-radius:15px;padding:22px}.value-item strong{display:block;color:var(--primary);margin:8px 0}.value-item span{font-size:13px;line-height:1.6;color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:white;border-radius:16px;padding:26px;border:1px solid #e7edf3}.step-num{font-size:12px;font-weight:900;color:var(--secondary);letter-spacing:1px}.step h3{color:var(--primary);margin:12px 0 8px}.step p{color:var(--muted);font-size:14px;line-height:1.7}.blood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.blood-card{background:white;border:1px solid #e5edf4;border-radius:15px;padding:20px;text-align:center;box-shadow:0 6px 20px #123c7008}.blood-card strong{font-size:27px;color:var(--primary)}.blood-card span{display:block;font-size:12px;color:var(--muted);margin-top:5px}.privacy-band{background:#102f55;color:white}.privacy-band .section-title{color:white}.privacy-band .section-lead{color:#d5e3f0}.privacy-points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.privacy-point{padding:22px;border:1px solid #ffffff25;border-radius:15px;background:#ffffff0b}.privacy-point strong{display:block;margin:8px 0;color:#a6f0e3}.privacy-point span{color:#d8e6f2;font-size:13px;line-height:1.7}.cta-panel{background:linear-gradient(110deg,#e8f5f3,#edf4fb);border:1px solid #dcebe9;border-radius:22px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:24px}.cta-panel h2{color:var(--primary);font-size:30px;margin:0 0 10px}.cta-panel p{color:var(--muted);margin:0;line-height:1.7}.cta-panel button{white-space:nowrap}.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.faq-item{background:white;border:1px solid #e7edf3;border-radius:14px;padding:20px}.faq-item strong{color:var(--primary)}.faq-item p{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:0}.form-box{background:white;max-width:540px;margin:35px auto;padding:28px;border-radius:12px;box-shadow:0 3px 18px #00000012}input,select{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #ccd5df;border-radius:6px;font-size:15px}label{font-weight:bold;font-size:14px}.full{width:100%}.hidden{display:none!important}.notice{padding:12px;border-radius:6px;margin:12px 0}.error{background:#ffe9e9;color:#9b2020}.success{background:#e4f7ed;color:#17683d}footer{background:#0b2341;color:white;padding:48px 7% 24px;text-align:left;margin-top:0}.footer-grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}.footer-grid h3,.footer-grid h4{color:white}.footer-grid p,.footer-grid a{color:#c7d7e7;font-size:13px;line-height:1.8}.footer-grid a{display:block;text-decoration:none;margin:7px 0;cursor:pointer}.footer-bottom{max-width:1160px;margin:28px auto 0;padding-top:18px;border-top:1px solid #ffffff20;color:#a9bfd2;font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.small{font-size:13px;color:#65758a;line-height:1.6}a{color:var(--secondary)}.form-link{display:inline-block;margin:10px 0;cursor:pointer}.table-wrap{overflow-x:auto;background:#fff;border-radius:10px;box-shadow:0 3px 14px #0000000b}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:13px;border-bottom:1px solid #e5ebf1;font-size:14px}th{background:#edf3f8;color:var(--primary)}.status{font-weight:bold;text-transform:capitalize}.admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}.admin-actions button{padding:10px 14px}.inline-label{display:flex;align-items:flex-start;gap:8px;font-weight:normal}.inline-label input{width:auto;margin:2px 0 0}@media(max-width:850px){.hero{grid-template-columns:1fr;padding:70px 7%}.hero-art{min-height:280px}.hero-brand-mark{min-height:230px;width:min(100%,340px)}.mission-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.privacy-points{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.cta-panel{align-items:flex-start;flex-direction:column}}@media(max-width:600px){header{padding:14px 5%}.logo{font-size:19px}nav{gap:12px}nav a{font-size:12px}.hero{padding:56px 6%;min-height:unset}.hero h1{font-size:39px}.hero p{font-size:15px}.hero-art{min-height:240px}.hero-brand-mark{min-height:190px;width:min(100%,290px)}.stats-strip{margin:-22px auto 0;padding:0 12px}.stats-grid{padding:14px 5px}.stat{padding:7px 5px}.stat strong{font-size:21px}.stat span{font-size:10px}.container{padding:58px 18px}.blood-grid{grid-template-columns:repeat(2,1fr)}.value-grid,.faq-grid{grid-template-columns:1fr}.cta-panel{padding:28px 22px}.cta-panel h2{font-size:25px}.footer-grid{grid-template-columns:1fr}.footer-bottom{font-size:11px}} 
-.legal-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px 26px}.legal-link{border:0;background:none;color:var(--secondary);padding:4px 0;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.legal-link:hover{color:var(--primary)}.legal-modal{position:fixed;inset:0;z-index:200;background:rgba(8,22,40,.68);display:flex;align-items:center;justify-content:center;padding:18px}.legal-modal.hidden{display:none}.legal-dialog{background:#fff;color:var(--text);width:min(760px,100%);max-height:85vh;overflow:auto;border-radius:16px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 70px #0005}.legal-dialog h2{color:var(--primary);margin:0 42px 18px 0}.legal-dialog h3{color:var(--primary);font-size:16px;margin:20px 0 7px}.legal-dialog p,.legal-dialog li{font-size:14px;line-height:1.7}.legal-dialog ul{padding-left:22px}.legal-close{float:right;border:0;background:#edf3f8;color:var(--primary);border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:700}.legal-dialog:focus{outline:3px solid var(--secondary);outline-offset:3px}</style></head>
+.legal-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px 26px}.legal-link{border:0;background:none;color:var(--secondary);padding:4px 0;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.legal-link:hover{color:var(--primary)}.legal-modal{position:fixed;inset:0;z-index:200;background:rgba(8,22,40,.68);display:flex;align-items:center;justify-content:center;padding:18px}.legal-modal.hidden{display:none}.legal-dialog{background:#fff;color:var(--text);width:min(760px,100%);max-height:85vh;overflow:auto;border-radius:16px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 70px #0005}.legal-dialog h2{color:var(--primary);margin:0 42px 18px 0}.legal-dialog h3{color:var(--primary);font-size:16px;margin:20px 0 7px}.legal-dialog p,.legal-dialog li{font-size:14px;line-height:1.7}.legal-dialog ul{padding-left:22px}.legal-close{float:right;border:0;background:#edf3f8;color:var(--primary);border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:700}.legal-dialog:focus{outline:3px solid var(--secondary);outline-offset:3px}
+/* Stable member-directory modal and lightweight pagination */
+.directory-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,22,38,.72);overscroll-behavior:contain}
+.directory-modal.hidden{display:none!important}
+.directory-dialog{width:min(920px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 22px 70px #0005;overscroll-behavior:contain}
+.directory-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.directory-modal-head .section-title{font-size:clamp(21px,3vw,29px)}
+.directory-close{flex:0 0 auto;background:#edf3f8;color:#123c70;font-size:20px;padding:8px 13px}
+.directory-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0}
+.directory-pagination button{min-width:110px}
+.blood-group-card{width:100%;text-align:left;cursor:pointer;touch-action:manipulation}
+.blood-group-card:focus-visible{outline:3px solid #087c78;outline-offset:3px}
+@media(max-width:600px){.directory-modal{padding:8px;align-items:flex-start}.directory-dialog{margin-top:8px;max-height:94vh;padding:14px;border-radius:12px}.directory-modal-head{gap:8px}.directory-dialog .table-wrap{max-height:55vh;overflow:auto}.directory-dialog table{min-width:560px}}
+
+</style></head>
 <body>
 <header><div class="logo">BH <span>COMMUNITY</span></div><nav>
 <a onclick="showPage('home')" data-en="Home" data-sw="Nyumbani">Home</a><a onclick="scrollHomeTo('mission')" data-en="About" data-sw="Kuhusu">About</a><a onclick="showPage('advancedLearning')" data-en="Knowledge Centre" data-sw="Kituo cha Maarifa">Knowledge Centre</a><a onclick="scrollHomeTo('privacySection')" data-en="Our Promise" data-sw="Ahadi Yetu">Our Promise</a><button class="secondary" onclick="changeLanguage()" id="languageBtn">Kiswahili</button><button class="primary" onclick="showPage('login')" data-en="Member Login" data-sw="Ingia">Member Login</button>
@@ -75,6 +89,7 @@
 <div class="admin-actions"><button class="secondary" id="showAllGroupsBtn" onclick="loadMemberDirectory()" type="button">Show All Groups</button></div>
 <div aria-live="polite" id="memberDirectoryMessage"></div>
 <div class="table-wrap" id="memberDirectoryTableWrap"><table><thead><tr><th>Member ID</th><th>Blood Group</th><th>Contact</th></tr></thead><tbody id="memberDirectoryBody"><tr><td colspan="3">Select a blood group above.</td></tr></tbody></table></div>
+<div class="directory-pagination" id="directoryPagination" hidden><button class="secondary" id="directoryPrevBtn" type="button" disabled>Previous</button><span id="directoryPageInfo" class="small" aria-live="polite">Page 1</span><button class="secondary" id="directoryNextBtn" type="button" disabled>Next</button></div>
 </div>
 </div>
 <script>
@@ -117,7 +132,7 @@ function applyLanguage(){
 }
 function changeLanguage(){currentLanguage=currentLanguage==='en'?'sw':'en';applyLanguage();}
 
-function showPage(page){["home","about","education","basicLearning","advancedLearning","aboLearnAbout","aboLearnMore","rhLearnAbout","rhLearnMore","register","login","forgot","resetPassword","dashboard","adminDashboard"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==page));window.scrollTo({top:0,behavior:"smooth"});}
+function showPage(page){["home","about","education","basicLearning","advancedLearning","aboLearnAbout","aboLearnMore","rhLearnAbout","rhLearnMore","register","login","forgot","resetPassword","dashboard","adminDashboard"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("hidden",id!==page);});window.scrollTo({top:0,behavior:"smooth"});}
 function scrollHomeTo(id){showPage("home");setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},40);}
 document.getElementById("footerYear").textContent=new Date().getFullYear();
 applyLanguage();
@@ -166,71 +181,102 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{e.preve
 document.getElementById("forgotForm").addEventListener("submit",async e=>{e.preventDefault();if(!requireSupabase())return;const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;try{const redirectTo=location.origin+location.pathname+"?reset-password=true";const {error}=await sb.auth.resetPasswordForEmail(document.getElementById("forgotEmail").value.trim(),{redirectTo});if(error)throw error;message("forgotMessage","If an account exists for this email, a recovery link has been sent. Check your inbox and spam folder.");}catch(err){message("forgotMessage",err.message||"Could not send recovery email.","error");}finally{button.disabled=false;}});
 document.getElementById("resetForm").addEventListener("submit",async e=>{e.preventDefault();if(!requireSupabase())return;const p=document.getElementById("newPassword").value,c=document.getElementById("confirmPassword").value,button=e.currentTarget.querySelector('button[type="submit"]');if(p.length<8||p!==c){message("resetMessage",p.length<8?"Password must contain at least 8 characters.":"The passwords do not match.","error");return;}button.disabled=true;try{const {error}=await sb.auth.updateUser({password:p});if(error)throw error;message("resetMessage","Password updated successfully. Return to Login.");e.currentTarget.reset();clearRecoveryUrl();setTimeout(()=>showPage("login"),1800);}catch(err){message("resetMessage",err.message||"Password could not be updated.","error");}finally{button.disabled=false;}});
 
-let selectedDirectoryBloodGroup = null;
-
 async function loadDashboard(user){
  if(!sb||!user)return;
  currentUser=user;
- const {data:profile,error}=await sb.from("profiles").select("member_id,verification_status,blood_group_id,full_name,role").eq("id",user.id).maybeSingle();
- if(error||!profile){alert("Account signed in, but member profile is not available. Contact the administrator.");return;}
- if(profile.role==="admin"){
-  document.getElementById("adminWelcome").textContent="Welcome, "+(profile.full_name||user.email);
-  document.getElementById("adminMemberId").textContent=profile.member_id||"Pending";
-  showPage("adminDashboard"); await loadBloodDirectory("adminBloodDirectory"); await loadAdminMembers(); await loadAdminContactRequests(); return;
- }
- let blood="Not available";
- if(profile.blood_group_id){const {data:group}=await sb.from("blood_groups").select("group_name").eq("id",profile.blood_group_id).maybeSingle();if(group)blood=group.group_name;}
- document.getElementById("memberWelcome").textContent="Welcome, "+(profile.full_name||user.email);
- document.getElementById("memberId").textContent=profile.member_id||"Pending";
- document.getElementById("memberStatus").textContent=profile.verification_status||"Pending";
- document.getElementById("memberBlood").textContent=blood;
- showPage("dashboard");
- await loadBloodDirectory();
- await loadMyContactRequests();
- await loadIncomingContactRequests();
+ try{
+  const {data:profile,error}=await sb.from("profiles").select("member_id,verification_status,blood_group_id,full_name,role").eq("id",user.id).maybeSingle();
+  if(error)throw error;
+  if(!profile)throw new Error("Account signed in, but member profile is not available. Contact the administrator.");
+  if(profile.role==="admin"){
+   document.getElementById("adminWelcome").textContent="Welcome, "+(profile.full_name||user.email||"");
+   document.getElementById("adminMemberId").textContent=profile.member_id||"Pending";
+   showPage("adminDashboard");
+   await Promise.all([loadBloodDirectory("adminBloodDirectory"),loadAdminMembers(),loadAdminContactRequests()]);
+   return;
+  }
+  let blood="Not available";
+  if(profile.blood_group_id){
+   const {data:group,error:groupError}=await sb.from("blood_groups").select("group_name").eq("id",profile.blood_group_id).maybeSingle();
+   if(groupError)throw groupError;
+   if(group)blood=group.group_name;
+  }
+  document.getElementById("memberWelcome").textContent="Welcome, "+(profile.full_name||user.email||"");
+  document.getElementById("memberId").textContent=profile.member_id||"Pending";
+  document.getElementById("memberStatus").textContent=profile.verification_status||"Pending";
+  document.getElementById("memberBlood").textContent=blood;
+  showPage("dashboard");
+  await Promise.all([loadBloodDirectory("bloodDirectory"),loadMyContactRequests(),loadIncomingContactRequests()]);
+ }catch(err){console.error("Dashboard loading failed:",err);alert(err.message||"Dashboard could not be loaded. Please try again.");}
 }
-
 
 async function loadBloodDirectory(containerId="bloodDirectory"){
  if(!sb||!currentUser)return;
- const container=document.getElementById(containerId); if(!container)return; container.replaceChildren();
+ const container=document.getElementById(containerId);if(!container)return;
+ container.replaceChildren();
+ const loading=document.createElement("div");loading.className="card";loading.textContent="Loading blood groups...";container.appendChild(loading);
  try{
-  const {data,error}=await sb.from("public_blood_group_directory").select("blood_group,member_count"); if(error)throw error;
+  const {data,error}=await sb.from("public_blood_group_directory").select("blood_group,member_count");
+  if(error)throw error;
   const counts=new Map((data||[]).map(x=>[x.blood_group,Number(x.member_count)||0]));
-  ["A+","A-","B+","B-","AB+","AB-","O+","O-"].forEach(g=>{
-   const card=document.createElement("button"),h=document.createElement("h3"),n=document.createElement("p"),label=document.createElement("p");
-   card.type="button"; card.className="card blood-group-card"; card.setAttribute("aria-label","View verified members in blood group "+g);
-   card.addEventListener("click",()=>loadMemberDirectory(g)); h.textContent=g; n.textContent=String(counts.get(g)||0);
-   n.style.cssText="font-size:30px;font-weight:bold;margin:8px 0"; label.className="small"; label.textContent="Verified members · Click to view IDs";
-   card.append(h,n,label); container.appendChild(card);
+  const groups=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+  container.replaceChildren();
+  groups.forEach(group=>{
+   const card=document.createElement("button");card.type="button";card.className="card blood-group-card";
+   const heading=document.createElement("h3");heading.textContent=group;
+   const count=document.createElement("p");count.textContent=String(counts.get(group)||0);count.style.cssText="font-size:30px;font-weight:bold;margin:8px 0";
+   const label=document.createElement("span");label.className="small";label.textContent="Verified members — select to view IDs";
+   card.append(heading,count,label);card.addEventListener("click",()=>loadMemberDirectory(group,0));container.appendChild(card);
   });
-  applyLanguage();
- }catch(err){container.innerHTML="<div class='notice error'>Could not load blood group counts. Check Supabase view permissions.</div>";console.error(err);}
+ }catch(err){container.replaceChildren();const errorBox=document.createElement("div");errorBox.className="notice error";errorBox.textContent="Could not load blood group counts: "+(err.message||"Please try again.");container.appendChild(errorBox);console.error("Blood directory load failed:",err);}
 }
-async function loadMemberDirectory(groupFilter=null){
- if(!sb||!currentUser)return;
- selectedDirectoryBloodGroup=groupFilter;
- const modal=document.getElementById("memberDirectoryModal"),body=document.getElementById("memberDirectoryBody"),title=document.getElementById("memberDirectoryTitle"),back=document.getElementById("showAllGroupsBtn");
+
+let selectedDirectoryBloodGroup = null;
+let directoryPage = 0;
+let directoryBusy = false;
+const DIRECTORY_PAGE_SIZE = 25;
+
+async function loadMemberDirectory(groupFilter=null, page=0){
+ if(!sb||!currentUser||directoryBusy)return;
+ const modal=document.getElementById("memberDirectoryModal"),body=document.getElementById("memberDirectoryBody"),title=document.getElementById("memberDirectoryTitle"),back=document.getElementById("showAllGroupsBtn"),pager=document.getElementById("directoryPagination"),prev=document.getElementById("directoryPrevBtn"),next=document.getElementById("directoryNextBtn"),info=document.getElementById("directoryPageInfo");
  if(!modal||!body||!title)return;
+ if(groupFilter!==selectedDirectoryBloodGroup){selectedDirectoryBloodGroup=groupFilter;page=0;}
+ directoryPage=Math.max(0,page); directoryBusy=true;
  modal.classList.remove("hidden"); document.body.style.overflow="hidden";
  if(back)back.hidden=!groupFilter;
+ if(pager)pager.hidden=false;
+ if(prev)prev.disabled=true;if(next)next.disabled=true;
  title.textContent=groupFilter?"Verified Member IDs — "+groupFilter:"Verified Member Directory — All Blood Groups";
- body.innerHTML="<tr><td colspan='3'>Loading directory...</td></tr>";
+ body.innerHTML="<tr><td colspan='3'>Loading page... Please wait.</td></tr>";
  try{
-  let query=sb.from("member_blood_group_directory").select("member_id,blood_group").order("member_id");
+  let query=sb.from("member_blood_group_directory").select("member_id,blood_group",{count:"exact"}).order("member_id").range(directoryPage*DIRECTORY_PAGE_SIZE,(directoryPage+1)*DIRECTORY_PAGE_SIZE-1);
   if(groupFilter)query=query.eq("blood_group",groupFilter);
-  const {data,error}=await query; if(error)throw error;
+  const {data,error,count}=await query; if(error)throw error;
   body.replaceChildren();
   (data||[]).forEach(m=>{
-   const tr=document.createElement("tr"); [m.member_id,m.blood_group].forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";tr.appendChild(td);});
-   const action=document.createElement("td"),btn=document.createElement("button"); btn.className="primary";btn.type="button";btn.textContent="Request to Contact";
-   btn.addEventListener("click",()=>requestContact(m.member_id,btn)); action.appendChild(btn);tr.appendChild(action);body.appendChild(tr);
+   const tr=document.createElement("tr");
+   [m.member_id,m.blood_group].forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";tr.appendChild(td);});
+   const action=document.createElement("td"),btn=document.createElement("button");btn.className="primary";btn.type="button";btn.textContent="Request to Contact";
+   btn.addEventListener("click",()=>requestContact(m.member_id,btn));action.appendChild(btn);tr.appendChild(action);body.appendChild(tr);
   });
+  const total=Number(count)||0, pages=Math.max(1,Math.ceil(total/DIRECTORY_PAGE_SIZE));
   if(!data||!data.length)body.innerHTML="<tr><td colspan='3'>No verified members found"+(groupFilter?" in this blood group.":".")+"</td></tr>";
-  message("memberDirectoryMessage",groupFilter?"Showing verified members in "+groupFilter+". Only Member IDs and blood groups are displayed.":"Showing verified members from all blood groups. Only Member IDs and blood groups are displayed.");applyLanguage();
- }catch(err){body.innerHTML="<tr><td colspan='3'>Directory could not be loaded. Please try again.</td></tr>";message("memberDirectoryMessage",err.message||"Directory unavailable.","error");}
+  if(info)info.textContent="Page "+(directoryPage+1)+" of "+pages+" · "+total+" verified members";
+  if(prev)prev.disabled=directoryPage<=0;
+  if(next)next.disabled=directoryPage>=pages-1;
+  if(pager)pager.hidden=pages<=1;
+  message("memberDirectoryMessage",groupFilter?"Showing verified members in "+groupFilter+". Only Member IDs and blood groups are displayed.":"Showing verified members from all blood groups. Only Member IDs and blood groups are displayed.");
+  applyLanguage();
+ }catch(err){body.innerHTML="<tr><td colspan='3'>Directory could not be loaded. Please try again.</td></tr>";message("memberDirectoryMessage",err.message||"Directory unavailable.","error");console.error("Member directory error:",err);}
+ finally{directoryBusy=false;}
 }
 function closeMemberDirectory(){const modal=document.getElementById("memberDirectoryModal");if(modal)modal.classList.add("hidden");document.body.style.overflow="";}
+
+
+const directoryPrevButton=document.getElementById("directoryPrevBtn");
+const directoryNextButton=document.getElementById("directoryNextBtn");
+if(directoryPrevButton)directoryPrevButton.addEventListener("click",()=>loadMemberDirectory(selectedDirectoryBloodGroup,directoryPage-1));
+if(directoryNextButton)directoryNextButton.addEventListener("click",()=>loadMemberDirectory(selectedDirectoryBloodGroup,directoryPage+1));
 
 async function requestContact(memberId,button){
  if(!sb||!currentUser)return;
