@@ -88,10 +88,12 @@
 <div class="section-kicker" data-en="Your membership information" data-sw="Taarifa zako za uanachama">Your membership information</div>
 <h2 class="section-title" data-en="My Details / Taarifa Zangu" data-sw="Taarifa Zangu">My Details / Taarifa Zangu</h2>
 <p class="section-lead" data-en="Complete or update the personal and membership details below. Your private information is not shown to other members." data-sw="Jaza au sasisha taarifa zako binafsi na za uanachama hapa chini. Taarifa zako za siri hazionyeshwi kwa wanachama wengine.">Complete or update the personal and membership details below. Your private information is not shown to other members.</p>
-<section class="card" id="myProfileCard"><h3 data-en="My Profile / Personal Details" data-sw="Wasifu Wangu / Taarifa Binafsi">My Profile / Personal Details</h3><p class="small" data-en="Review and update your permitted personal details. Your phone number and date of birth remain private." data-sw="Kagua na sasisha taarifa zako binafsi zinazoruhusiwa. Namba yako ya simu na tarehe ya kuzaliwa hubaki siri.">Review and update your permitted personal details. Your phone number and date of birth remain private.</p><div id="myProfileMessage" aria-live="polite"></div><form id="myProfileForm"><label for="profileFullName">Full Name</label><input id="profileFullName" maxlength="100" required autocomplete="name"><label for="profilePhone">Phone Number (Private)</label><input id="profilePhone" type="tel" maxlength="25" required autocomplete="tel"><label for="profileDob">Date of Birth (Private)</label><input id="profileDob" type="date" required><label for="profileRegion">Region</label><input id="profileRegion" maxlength="100" required><label for="profileDistrict">District</label><input id="profileDistrict" maxlength="100" required><label for="profileBloodGroup">Blood Group</label><select id="profileBloodGroup" required><option value="">Select blood group</option></select><div class="admin-actions"><button class="primary" id="saveMyProfileBtn" type="submit" data-en="Save Profile Changes" data-sw="Hifadhi Mabadiliko ya Wasifu">Save Profile Changes</button></div></form></section><div class="card"><h3>Verification Document</h3><p class="small">Upload or replace your supporting membership document. Accepted: PDF, JPG, PNG; maximum 5 MB.</p><div id="memberDocumentMessage" aria-live="polite"></div><input id="memberDocument" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><button class="primary" type="button" onclick="uploadMemberDocument()">Upload Document</button></div>
+<section class="card" id="myProfileCard"><h3 data-en="My Profile / Personal Details" data-sw="Wasifu Wangu / Taarifa Binafsi">My Profile / Personal Details</h3><p class="small" data-en="Review and update your permitted personal details. Your phone number and date of birth remain private." data-sw="Kagua na sasisha taarifa zako binafsi zinazoruhusiwa. Namba yako ya simu na tarehe ya kuzaliwa hubaki siri.">Review and update your permitted personal details. Your phone number and date of birth remain private.</p><div id="myProfileMessage" aria-live="polite"></div><form id="myProfileForm"><label for="profileFullName">Full Name</label><input id="profileFullName" maxlength="100" required autocomplete="name"><label for="profilePhone">Phone Number (Private)</label><input id="profilePhone" type="tel" maxlength="25" required autocomplete="tel"><label for="profileDob">Date of Birth (Private)</label><input id="profileDob" type="date" required><label for="profileRegion">Region</label><input id="profileRegion" maxlength="100" required><label for="profileDistrict">District</label><input id="profileDistrict" maxlength="100" required><label for="profileBloodGroup">Blood Group</label><select id="profileBloodGroup" required><option value="">Select blood group</option></select><div class="admin-actions"><button class="primary" id="saveMyProfileBtn" type="submit" data-en="Save Profile Changes" data-sw="Hifadhi Mabadiliko ya Wasifu">Save Profile Changes</button></div></form></section><section class="card" id="myProfileChangeRequestsCard" style="margin-top:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3 data-en="My Profile Change Requests" data-sw="Maombi Yangu ya Mabadiliko ya Wasifu">My Profile Change Requests</h3><p class="small" data-en="Track requests sent to the BH Community Admin for review." data-sw="Fuatilia maombi uliyotuma kwa Admin wa BH Community kwa ajili ya ukaguzi.">Track requests sent to the BH Community Admin for review.</p></div><button class="secondary" type="button" onclick="loadMyProfileChangeRequests()" data-en="Refresh Requests" data-sw="Onyesha Upya Maombi">Refresh Requests</button></div><div id="myProfileChangeRequestsStatus" aria-live="polite"></div><div id="myProfileChangeRequestsList" class="support-inbox"><p class="small">Your profile change requests will appear here.</p></div></section>
+<div class="card"><h3>Verification Document</h3><p class="small">Upload or replace your supporting membership document. Accepted: PDF, JPG, PNG; maximum 5 MB.</p><div id="memberDocumentMessage" aria-live="polite"></div><input id="memberDocument" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><button class="primary" type="button" onclick="uploadMemberDocument()">Upload Document</button></div>
 <div class="admin-actions"><button class="secondary" type="button" onclick="showPage('dashboard')" data-en="Return to Dashboard" data-sw="Rudi kwenye Dashibodi">Return to Dashboard</button></div>
 </section>
 <section id="adminDashboard" class="container hidden"><h2 class="section-title">BH COMMUNITY — Admin Dashboard</h2><div class="cards"><div class="card"><h3>Administrator</h3><p id="adminWelcome">Welcome</p><p>Admin ID: <strong id="adminMemberId">—</strong></p></div><div class="card"><h3>Pending Verification</h3><p style="font-size:30px;margin:8px 0"><strong id="pendingCount">0</strong></p><p class="small">Members waiting for review</p></div><div class="card"><h3>Member Records</h3><p style="font-size:30px;margin:8px 0"><strong id="totalCount">0</strong></p><p class="small">Profiles visible to administrators</p></div></div><h3 class="section-title" data-en="Blood Group Overview" data-sw="Muhtasari wa Makundi ya Damu">Blood Group Overview</h3><p class="small" data-en="Administrators can also select a blood group to view verified Member IDs." data-sw="Wasimamizi pia wanaweza kuchagua kundi la damu kuona namba za wanachama waliothibitishwa.">Administrators can also select a blood group to view verified Member IDs.</p><div class="cards" id="adminBloodDirectory"><div class="card">Loading blood group counts...</div></div><section class="geography-panel" id="adminGeographyStats"><h3 data-en="Regional View" data-sw="Muonekano wa Mikoa">Regional View</h3><p class="small" data-en="Choose a region, then a district and blood group to view verified Member IDs." data-sw="Chagua mkoa, kisha wilaya na kundi la damu ili kuona namba za wanachama waliothibitishwa.">Choose a region, then a district and blood group to view verified Member IDs.</p><div class="small">Loading regional statistics...</div></section><div class="admin-actions"><button class="primary" id="refreshMembersBtn" type="button" onclick="loadAdminMembers()">Refresh Members</button><button class="secondary" type="button" onclick="loadBloodDirectory('adminBloodDirectory')">Refresh Blood Groups</button><button class="secondary" type="button" onclick="loadAdminContactRequests()">Refresh Contact Requests</button></div><div id="adminMessage" aria-live="polite"></div>
+<section class="card" id="adminProfileChangeRequestsCard" style="margin:24px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3 class="section-title" data-en="Profile Change Requests" data-sw="Maombi ya Mabadiliko ya Wasifu">Profile Change Requests</h3><p class="small" data-en="Review proposed member information changes. Official profiles change only after approval." data-sw="Kagua mapendekezo ya mabadiliko ya taarifa za wanachama. Wasifu rasmi hubadilika baada ya kuidhinisha.">Review proposed member information changes. Official profiles change only after approval.</p></div><button class="secondary" type="button" onclick="loadAdminProfileChangeRequests()" data-en="Refresh Requests" data-sw="Onyesha Upya Maombi">Refresh Requests</button></div><div id="adminProfileChangeRequestsMessage" aria-live="polite"></div><div id="adminProfileChangeRequestsList"><p class="small">Loading profile change requests...</p></div></section>
 <h3 class="section-title">Member Verification & Administration</h3><p class="small">Private administrative information. Phone numbers are visible to authorized administrators only.</p><div class="table-wrap"><table><thead><tr><th>Member ID</th><th>Full Name</th><th>Phone Number</th><th>Region / District</th><th>Blood Group</th><th>Status</th><th>Document</th><th>Action</th></tr></thead><tbody id="adminMembersBody"><tr><td colspan="8">Loading member records...</td></tr></tbody></table></div>
 <h3 class="section-title">Contact Requests</h3><p class="small">Administrators can review request status and block or reject requests where necessary. Only the receiving member can approve a request and separately choose to share or revoke their own phone number. Admin actions never create member consent.</p><div class="table-wrap"><table><thead><tr><th>Requester ID</th><th>Target ID</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminRequestsBody"><tr><td colspan="5">No requests loaded.</td></tr></tbody></table></div>
 <div class="support-bottom-area" style="margin-top:28px;padding-top:20px;border-top:2px solid #e3ebf3"><section class="card" id="adminHelpShortcut" style="margin-top:24px"><h3 class="section-title" data-en="Help Centre" data-sw="Kituo cha Msaada">Help Centre</h3><p class="small" data-en="Open Help Centre guidance. Manage member messages and administrator replies in the Support Inbox immediately below." data-sw="Fungua maelekezo ya Kituo cha Msaada. Simamia ujumbe wa wanachama na majibu ya wasimamizi kwenye Kikasha cha Msaada hapa chini.">Open Help Centre guidance. Manage member messages and administrator replies in the Support Inbox immediately below.</p><button class="secondary" type="button" onclick="showPage('help')" data-en="Open Help Centre" data-sw="Fungua Kituo cha Msaada">Open Help Centre</button><button class="secondary" type="button" onclick="loadAdminSupportInbox()" data-en="Refresh Support Messages" data-sw="Onyesha Upya Ujumbe wa Msaada">Refresh Support Messages</button></section><h3 class="section-title" data-en="Member Support Inbox" data-sw="Kikasha cha Ujumbe wa Msaada">Member Support Inbox</h3>
@@ -146,14 +148,17 @@ function applyLanguage(){
 function changeLanguage(){currentLanguage=currentLanguage==='en'?'sw':'en';applyLanguage();}
 
 function showPage(page){
- const params=new URLSearchParams(location.search),openedPage=params.get("bhPage");
- // The first navigation opens a dedicated tab. Once inside that tab, all page
- // changes happen in the same tab instead of repeatedly opening new tabs.
- if(!openedPage){const url=new URL(location.href);url.searchParams.set("bhPage",page);window.open(url.toString(),"_blank","noopener");return;}
- if(openedPage!==page){params.set("bhPage",page);const query=params.toString();history.replaceState({},document.title,location.pathname+(query?"?"+query:"")+location.hash);}
- ["home","about","education","basicLearning","advancedLearning","aboLearnAbout","aboLearnMore","rhLearnAbout","rhLearnMore","register","login","forgot","resetPassword","help","dashboard","memberProfile","adminDashboard"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("hidden",id!==page);});window.scrollTo({top:0,behavior:"smooth"});
+ const allowedPages=["home","about","education","basicLearning","advancedLearning","aboLearnAbout","aboLearnMore","rhLearnAbout","rhLearnMore","register","login","forgot","resetPassword","help","dashboard","memberProfile","adminDashboard"];
+ if(!allowedPages.includes(page)||!document.getElementById(page))return;
+ // Keep navigation in the current tab. This prevents the Add / Update Details
+ // button from opening blocked or duplicate browser tabs.
+ const url=new URL(location.href);
+ if(url.searchParams.has("bhPage"))url.searchParams.set("bhPage",page);
+ history.replaceState({},document.title,url.pathname+url.search+url.hash);
+ allowedPages.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle("hidden",id!==page);});
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-// Restore the requested page when a dedicated page tab is opened from a link.
+// Restore a dedicated page URL if one is already present.
 const initialBhPage=new URLSearchParams(location.search).get("bhPage");
 if(initialBhPage&&document.getElementById(initialBhPage))showPage(initialBhPage);
 function scrollHomeTo(id){showPage("home");setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},40);}
@@ -257,10 +262,85 @@ document.getElementById("myProfileForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentUser||!requireSupabase())return;
  const b=document.getElementById("saveMyProfileBtn");b.disabled=true;
  const values={p_full_name:document.getElementById("profileFullName").value.trim(),p_phone_number:document.getElementById("profilePhone").value.trim(),p_date_of_birth:document.getElementById("profileDob").value,p_region:document.getElementById("profileRegion").value.trim(),p_district:document.getElementById("profileDistrict").value.trim(),p_blood_group_id:document.getElementById("profileBloodGroup").value};
- try{const {data,error}=await sb.rpc("update_my_member_profile",values);if(error)throw error;message("myProfileMessage",data||"Your profile has been updated.");await loadDashboard(currentUser);}
- catch(err){message("myProfileMessage","Profile was not updated: "+(err.message||"Please check the database setup."),"error");}
+ try{values.p_blood_group_id=values.p_blood_group_id?Number(values.p_blood_group_id):null;const {data,error}=await sb.rpc("submit_my_profile_change",values);if(error)throw error;message("myProfileMessage","Your profile change request has been submitted to the Admin for review. Your official profile will remain unchanged until approval.");await loadMyProfileChangeRequests();}
+ catch(err){message("myProfileMessage","Your request was not submitted: "+(err.message||"Please check the database setup."),"error");}
  finally{b.disabled=false;}
 });
+
+function profileChangeFieldLabel(key){return ({full_name:"Full name",phone_number:"Phone number",date_of_birth:"Date of birth",region:"Region",district:"District",blood_group_id:"Blood group"})[key]||key;}
+function profileChangeValue(key,value,groupMap){
+ if(value===null||value===undefined||value==="")return "—";
+ if(key==="blood_group_id")return groupMap?.get(String(value))||String(value);
+ return String(value);
+}
+async function loadMyProfileChangeRequests(){
+ if(!sb||!currentUser)return;
+ const host=document.getElementById("myProfileChangeRequestsList");if(!host)return;
+ host.innerHTML='<p class="small">Loading your requests...</p>';
+ try{
+  const {data,error}=await sb.from("profile_change_requests").select("id,status,created_at,reviewed_at,rejection_reason,proposed_values").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  if(error)throw error;
+  host.replaceChildren();
+  if(!data?.length){host.innerHTML='<p class="small">You have not submitted any profile change requests.</p>';return;}
+  data.forEach(r=>{
+   const card=document.createElement("article");card.className="card";card.style.margin="10px 0";
+   const heading=document.createElement("div");heading.style.display="flex";heading.style.justifyContent="space-between";heading.style.gap="10px";heading.style.flexWrap="wrap";
+   const date=document.createElement("strong");date.textContent="Submitted: "+(r.created_at?new Date(r.created_at).toLocaleString():"—");
+   const status=document.createElement("strong");status.textContent=(r.status||"pending").toUpperCase();status.className="status";
+   heading.append(date,status);card.append(heading);
+   const details=document.createElement("p");details.className="small";details.textContent="Proposed information: "+Object.entries(r.proposed_values||{}).map(([k,v])=>profileChangeFieldLabel(k)+": "+profileChangeValue(k,v)).join(" · ");card.append(details);
+   if(r.reviewed_at){const reviewed=document.createElement("p");reviewed.className="small";reviewed.textContent="Reviewed: "+new Date(r.reviewed_at).toLocaleString();card.append(reviewed);}
+   if(r.status==="rejected"&&r.rejection_reason){const reason=document.createElement("p");reason.className="small";reason.textContent="Admin reason: "+r.rejection_reason;card.append(reason);}
+   host.append(card);
+  });
+ }catch(err){host.textContent="Could not load your profile change requests: "+(err.message||"Please try again.");}
+}
+async function loadAdminProfileChangeRequests(){
+ if(!sb||!currentUser)return;
+ const host=document.getElementById("adminProfileChangeRequestsList");if(!host)return;
+ host.innerHTML='<p class="small">Loading profile change requests...</p>';
+ try{
+  const [{data:requests,error},{data:profiles,error:profileError},{data:groups,error:groupError}]=await Promise.all([
+   sb.from("profile_change_requests").select("id,user_id,old_values,proposed_values,status,created_at,reviewed_at,rejection_reason").order("created_at",{ascending:false}),
+   sb.from("profiles").select("id,member_id,full_name").eq("role","member"),
+   sb.from("blood_groups").select("id,group_name")
+  ]);
+  if(error)throw error;if(profileError)throw profileError;if(groupError)throw groupError;
+  const pm=new Map((profiles||[]).map(p=>[p.id,p]));const gm=new Map((groups||[]).map(g=>[String(g.id),g.group_name]));
+  host.replaceChildren();
+  if(!requests?.length){host.innerHTML='<p class="small">No profile change requests have been submitted.</p>';return;}
+  requests.forEach(r=>{
+   const member=pm.get(r.user_id);const card=document.createElement("article");card.className="card";card.style.margin="12px 0";
+   const top=document.createElement("div");top.style.display="flex";top.style.justifyContent="space-between";top.style.gap="10px";top.style.flexWrap="wrap";
+   const title=document.createElement("strong");title.textContent=(member?.member_id||"Member ID unavailable")+" · "+(member?.full_name||"Member");
+   const status=document.createElement("strong");status.textContent=(r.status||"pending").toUpperCase();status.className="status";top.append(title,status);card.append(top);
+   const submitted=document.createElement("p");submitted.className="small";submitted.textContent="Submitted: "+(r.created_at?new Date(r.created_at).toLocaleString():"—");card.append(submitted);
+   const table=document.createElement("div");table.className="table-wrap";const t=document.createElement("table");const thead=document.createElement("thead");const hr=document.createElement("tr");["Field","Current information","Proposed information"].forEach(x=>{const th=document.createElement("th");th.textContent=x;hr.append(th);});thead.append(hr);t.append(thead);
+   const tbody=document.createElement("tbody");const keys=["full_name","phone_number","date_of_birth","region","district","blood_group_id"];
+   keys.forEach(k=>{const tr=document.createElement("tr");[profileChangeFieldLabel(k),profileChangeValue(k,r.old_values?.[k],gm),profileChangeValue(k,r.proposed_values?.[k],gm)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});tbody.append(tr);});t.append(tbody);table.append(t);card.append(table);
+   if(r.status==="pending"){
+    const actions=document.createElement("div");actions.className="admin-actions";actions.style.marginTop="12px";
+    const approve=document.createElement("button");approve.type="button";approve.className="primary";approve.textContent="Approve";approve.onclick=()=>reviewProfileChange(r.id,true,approve);
+    const reject=document.createElement("button");reject.type="button";reject.className="danger";reject.textContent="Reject";reject.onclick=()=>reviewProfileChange(r.id,false,reject);
+    actions.append(approve,reject);card.append(actions);
+   }else if(r.status==="rejected"&&r.rejection_reason){const reason=document.createElement("p");reason.className="small";reason.textContent="Rejection reason: "+r.rejection_reason;card.append(reason);}
+   host.append(card);
+  });
+ }catch(err){host.textContent="Could not load profile change requests: "+(err.message||"Check Admin permissions.");}
+}
+async function reviewProfileChange(requestId,approve,button){
+ if(!sb||!currentUser)return;
+ let reason=null;
+ if(!approve){reason=window.prompt("Enter a reason for rejecting this profile change request:");if(reason===null)return;if(!reason.trim()){alert("A rejection reason is required.");return;}}
+ if(approve&&!confirm("Approve these profile changes? The member's official profile will be updated."))return;
+ button.disabled=true;
+ try{
+  const {data,error}=await sb.rpc("review_profile_change",{p_request_id:requestId,p_approve:approve,p_rejection_reason:reason});
+  if(error)throw error;
+  message("adminProfileChangeRequestsMessage",data||(approve?"Request approved.":"Request rejected."));
+  await Promise.all([loadAdminProfileChangeRequests(),loadAdminMembers()]);
+ }catch(err){message("adminProfileChangeRequestsMessage","Review failed: "+(err.message||"Please try again."),"error");button.disabled=false;}
+}
 
 async function loadDashboard(user){
  if(!sb||!user)return;
@@ -281,7 +361,7 @@ async function loadDashboard(user){
    document.getElementById("adminWelcome").textContent="Welcome, "+(profile.full_name||user.email||"");
    document.getElementById("adminMemberId").textContent=profile.member_id||"Pending";
    showPage("adminDashboard");
-   await Promise.all([loadBloodDirectory("adminBloodDirectory"),loadCommunityGeography("adminGeographyStats"),loadAdminMembers(),loadAdminContactRequests(),loadAdminSupportInbox()]);
+   await Promise.all([loadBloodDirectory("adminBloodDirectory"),loadCommunityGeography("adminGeographyStats"),loadAdminMembers(),loadAdminContactRequests(),loadAdminSupportInbox(),loadAdminProfileChangeRequests()]);
    return;
   }
   let blood="Not available";
@@ -295,7 +375,7 @@ async function loadDashboard(user){
   document.getElementById("memberStatus").textContent=profile.verification_status||"Pending";
   document.getElementById("memberBlood").textContent=blood;
   showPage("dashboard");
-  await Promise.all([loadBloodDirectory("bloodDirectory"),loadCommunityGeography("memberGeographyStats"),loadMyContactRequests(),loadIncomingContactRequests(),loadMySupportMessages(),profile.role==="member"?loadAccountDeletionStatus():Promise.resolve(),profile.role==="member"?loadMyProfile():Promise.resolve()]);
+  await Promise.all([loadBloodDirectory("bloodDirectory"),loadCommunityGeography("memberGeographyStats"),loadMyContactRequests(),loadIncomingContactRequests(),loadMySupportMessages(),profile.role==="member"?loadAccountDeletionStatus():Promise.resolve(),profile.role==="member"?loadMyProfile():Promise.resolve(),profile.role==="member"?loadMyProfileChangeRequests():Promise.resolve()]);
  }catch(err){console.error("Dashboard loading failed:",err);alert(err.message||"Dashboard could not be loaded. Please try again.");}
 }
 
