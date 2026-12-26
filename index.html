@@ -165,7 +165,6 @@ if(initialBhPage&&document.getElementById(initialBhPage))showPage(initialBhPage)
 function scrollHomeTo(id){showPage("home");setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},40);}
 document.getElementById("footerYear").textContent=new Date().getFullYear();
 applyLanguage();
-initializeRegistrationLocations();
 function message(id,text,type="success"){const box=document.getElementById(id);if(!box)return;box.replaceChildren();const item=document.createElement("div");item.className="notice "+type;item.textContent=String(text??"");box.appendChild(item);applyLanguage();}
 function uiText(en,sw){return currentLanguage==="sw"?sw:en;}
 
@@ -223,6 +222,9 @@ async function initializeRegistrationLocations(){
  try{await populateBhRegionSelect("region");bindBhLocationSelectors("region","district");}
  catch(error){message("registerMessage","Could not load regions: "+(error.message||"Please refresh the page."),"error");}
 }
+
+// Run only after bhRegionsCache and the location helpers have been initialized.
+initializeRegistrationLocations();
 
 function validateDocument(file){return !!file&&file.size<=MAX_DOCUMENT_BYTES&&["application/pdf","image/jpeg","image/png"].includes(file.type);}
 async function uploadDocumentFile(file,messageId="memberDocumentMessage"){
