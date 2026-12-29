@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://bh-blood-group-community.ghope1247.workers.dev/</loc>
-  </url>
+  <url><loc>https://bh-blood-group-community.ghope1247.workers.dev/</loc></url>
+  <url><loc>https://bh-blood-group-community.ghope1247.workers.dev/knowledge/</loc></url>
+  <url><loc>https://bh-blood-group-community.ghope1247.workers.dev/knowledge/basic-learning</loc></url>
+  <url><loc>https://bh-blood-group-community.ghope1247.workers.dev/knowledge/advanced-learning</loc></url>
+  <url><loc>https://bh-blood-group-community.ghope1247.workers.dev/knowledge/abo-system</loc></url>
+  <url><loc>https://bh-blood-group-community.ghope1247.workers.dev/knowledge/rh-system</loc></url>
 </urlset>
