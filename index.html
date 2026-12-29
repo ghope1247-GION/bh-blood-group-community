@@ -726,7 +726,7 @@ async function loadDashboard(user){
    document.getElementById("adminWelcome").textContent="Welcome, "+(profile.full_name||user.email||"");
    document.getElementById("adminMemberId").textContent=profile.member_id||"Pending";
    showPage("adminDashboard",{resetHistory:true});
-   await Promise.all([loadBloodDirectory("adminBloodDirectory"),loadCommunityGeography("adminGeographyStats"),loadAdminMembers(),loadAdminContactRequests(),loadAdminSupportInbox(),loadAdminProfileChangeRequests(),loadAdminArchive(),currentUserIsOwner?loadOwnerMemberIdRegistry():Promise.resolve()]);
+   await Promise.all([loadBloodDirectory("adminBloodDirectory"),loadAdminMembers(),loadAdminContactRequests(),loadAdminSupportInbox(),loadAdminProfileChangeRequests(),loadAdminArchive(),currentUserIsOwner?loadOwnerMemberIdRegistry():Promise.resolve()]);
    return;
   }
   let blood="Not available";
@@ -741,12 +741,14 @@ async function loadDashboard(user){
   document.getElementById("memberBlood").textContent=blood;
   showPage("dashboard",{resetHistory:true});
   applyMemberVerificationGate(profile);
-  if(currentMemberVerified){await Promise.all([loadBloodDirectory("bloodDirectory"),loadCommunityGeography("memberGeographyStats"),loadMyContactRequests(),loadIncomingContactRequests(),loadMySupportMessages(),loadMemberNotifications(),profile.role==="member"?loadAccountDeletionStatus():Promise.resolve(),profile.role==="member"?loadMyProfile():Promise.resolve(),profile.role==="member"?loadMyProfileChangeRequests():Promise.resolve()]);}
+  if(currentMemberVerified){await Promise.all([loadBloodDirectory("bloodDirectory"),loadMyContactRequests(),loadIncomingContactRequests(),loadMySupportMessages(),loadMemberNotifications(),profile.role==="member"?loadAccountDeletionStatus():Promise.resolve(),profile.role==="member"?loadMyProfile():Promise.resolve(),profile.role==="member"?loadMyProfileChangeRequests():Promise.resolve()]);}
  }catch(err){console.error("Dashboard loading failed:",err);alert(err.message||"Dashboard could not be loaded. Please try again.");}
 }
 
 async function loadCommunityGeography(containerId){
  const root=document.getElementById(containerId);if(!root||!sb||!currentUser)return;
+ if(root.dataset.geoLoadedFor===currentUser.id||root.dataset.geoLoading==='1')return;
+ root.dataset.geoLoading='1';
  root.querySelectorAll(".geography-grid,.geography-detail,.geography-error,.geography-summary").forEach(e=>e.remove());
  let loading=root.querySelector(".small");if(!loading){loading=document.createElement("p");loading.className="small";root.appendChild(loading);}loading.textContent=uiText("Loading verified regional statistics...","Inapakia takwimu za mikoa...");
  try{
@@ -769,11 +771,13 @@ async function loadCommunityGeography(containerId){
   }catch(restoreError){console.warn("Could not restore regional view selection:",restoreError);}
   const summary=document.createElement("p");summary.className="small geography-summary";summary.textContent=uiText("Verified members: ","Wanachama waliothibitishwa: ")+rows.length;root.appendChild(summary);
   const grid=document.createElement("div");grid.className="geography-grid";root.appendChild(grid);const detail=document.createElement("div");detail.className="geography-detail";detail.hidden=true;root.appendChild(detail);
-  if(!regions.size){grid.textContent=uiText("No verified regional records yet.","Bado hakuna taarifa za mikoa.");return;}
+  if(!regions.size){grid.textContent=uiText("No verified regional records yet.","Bado hakuna taarifa za mikoa.");root.dataset.geoLoadedFor=currentUser.id;return;}
   [...regions.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([region,districts])=>{const total=[...districts.values()].reduce((n,x)=>n+x.total,0),b=document.createElement("button");b.type="button";b.className="geography-card";const h=document.createElement("strong"),c=document.createElement("span");h.textContent=region;c.textContent=total+" "+uiText("verified members","wanachama waliothibitishwa");b.append(h,c);grid.appendChild(b);
    b.addEventListener("click",()=>{openRegionalWindow(region,districts);});
   });
+  root.dataset.geoLoadedFor=currentUser.id;
  }catch(err){loading.remove();const e=document.createElement("div");e.className="notice error geography-error";e.textContent=uiText("Regional view could not load. Check member_blood_group_directory permissions and columns.","Muonekano wa mikoa haujapakia. Hakiki ruhusa na columns za member_blood_group_directory.")+" "+(err.message||"");root.appendChild(e);console.error("Regional view error",err);}
+ finally{root.dataset.geoLoading="";}
 }
 
 const bhRegionalNavigationStack=[];
@@ -1398,6 +1402,7 @@ function initializeAdminNavigation(){
 }
 function showAdminMainTab(panelId){
  const root=document.getElementById('adminDashboard');if(!root)return;
+ if(panelId==='adminPanelRegional')loadCommunityGeography('adminGeographyStats');
  const panel=root.querySelector('#'+panelId);if(!panel)return;
  if(panelId==='adminPanelRegistry'&&!currentUserIsOwner)return;
  const nav=root.querySelector('.dashboard-nav');
@@ -1496,6 +1501,7 @@ function openMemberHelpCenter(){
 }
 function showMemberMainTab(panelId){
  const root=document.getElementById('dashboard');if(!root)return;
+ if(panelId==='memberPanelRegional')loadCommunityGeography('memberGeographyStats');
  if(!currentMemberVerified){applyMemberVerificationGate();return;}
  const panel=document.getElementById(panelId);if(!panel)return;
  const nav=root.querySelector('#memberDashboardNav');
