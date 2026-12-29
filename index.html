@@ -21,7 +21,7 @@ function dashboardGo(targetId){
  };
  const panelId=adminTargets[targetId];
  if(panelId){showAdminMainTab(panelId);return;}
- const memberTargets={memberWelcome:'memberPanelOverview',memberGeographyStats:'memberPanelBlood',incomingRequestsBody:'memberPanelIncoming',myRequestsBody:'memberPanelOutgoing',accountDeletionCard:'memberPanelAccount',memberHelpShortcut:'memberPanelHelp'};
+ const memberTargets={memberWelcome:'memberPanelOverview',memberGeographyStats:'memberPanelRegional',incomingRequestsBody:'memberPanelIncoming',myRequestsBody:'memberPanelOutgoing',accountDeletionCard:'memberPanelAccount',memberHelpShortcut:'memberPanelHelp'};
  const memberPanelId=memberTargets[targetId];
  if(memberPanelId){showMemberMainTab(memberPanelId);return;}
  const target=document.getElementById(targetId);
@@ -143,7 +143,8 @@ function dashboardGo(targetId){
 <nav class="dashboard-nav" aria-label="Member dashboard sections" id="memberDashboardNav">
 <button type="button" class="nav-primary" data-panel="memberPanelOverview" data-en="Overview" data-sw="Muhtasari">Overview</button>
 <button type="button" data-action="member-profile" data-en="My Profile" data-sw="Wasifu Wangu">My Profile</button>
-<button type="button" data-panel="memberPanelBlood" data-en="Blood Groups & Regions" data-sw="Makundi ya Damu na Mikoa">Blood Groups & Regions</button>
+<button type="button" data-panel="memberPanelBlood" data-en="Blood Groups" data-sw="Makundi ya Damu">Blood Groups</button>
+<button type="button" data-panel="memberPanelRegional" data-en="Regional View" data-sw="Muonekano wa Mikoa">Regional View</button>
 <button type="button" data-panel="memberPanelIncoming" data-en="Incoming Requests" data-sw="Maombi Yaliyopokelewa">Incoming Requests</button>
 <button type="button" data-panel="memberPanelOutgoing" data-en="My Contact Requests" data-sw="Maombi Yangu ya Mawasiliano">My Contact Requests</button>
 <button type="button" data-panel="memberPanelAccount" data-en="Account Settings" data-sw="Mipangilio ya Akaunti">Account Settings</button>
@@ -1394,6 +1395,7 @@ function initializeMemberNavigation(){
  const panels={
   memberPanelOverview:makePanel('memberPanelOverview'),
   memberPanelBlood:makePanel('memberPanelBlood'),
+  memberPanelRegional:makePanel('memberPanelRegional'),
   memberPanelIncoming:makePanel('memberPanelIncoming'),
   memberPanelOutgoing:makePanel('memberPanelOutgoing'),
   memberPanelAccount:makePanel('memberPanelAccount'),
@@ -1407,7 +1409,7 @@ function initializeMemberNavigation(){
  move(byId('memberDetailsShortcut'),panels.memberPanelOverview);
  const direct=[...root.children];
  const bloodHeading=direct.find(el=>el.tagName==='H2'&&el.textContent.trim()==='Blood Group Overview');
- if(bloodHeading){const bloodDescription=bloodHeading.nextElementSibling;move(bloodHeading,panels.memberPanelBlood);move(bloodDescription,panels.memberPanelBlood);move(byId('bloodDirectory'),panels.memberPanelBlood);move(byId('memberGeographyStats'),panels.memberPanelBlood);}
+ if(bloodHeading){const bloodDescription=bloodHeading.nextElementSibling;move(bloodHeading,panels.memberPanelBlood);move(bloodDescription,panels.memberPanelBlood);move(byId('bloodDirectory'),panels.memberPanelBlood);move(byId('memberGeographyStats'),panels.memberPanelRegional);}
  const incomingHeading=direct.find(el=>el.tagName==='H2'&&el.textContent.trim()==='Incoming Contact Requests');
  if(incomingHeading){const incomingDescription=incomingHeading.nextElementSibling;move(incomingHeading,panels.memberPanelIncoming);move(incomingDescription,panels.memberPanelIncoming);move(byId('incomingRequestsMessage'),panels.memberPanelIncoming);move(byId('incomingRequestsBody')?.closest('.table-wrap'),panels.memberPanelIncoming);}
  const outgoingHeading=direct.find(el=>el.tagName==='H2'&&el.textContent.trim()==='My Contact Requests');
@@ -1424,7 +1426,7 @@ function initializeMemberNavigation(){
  // Panels live inside #memberSectionWindow, so they cannot be used as
  // reference nodes in root.insertBefore(). Moving Logout here caused
  // a NotFoundError and stopped all Member Dashboard click handlers.
- const headings={memberPanelOverview:['Overview','Muhtasari'],memberPanelBlood:['Blood Groups & Regions','Makundi ya Damu na Mikoa'],memberPanelIncoming:['Incoming Contact Requests','Maombi Yaliyopokelewa'],memberPanelOutgoing:['My Contact Requests','Maombi Yangu ya Mawasiliano'],memberPanelAccount:['Account Settings','Mipangilio ya Akaunti'],memberPanelHelp:['Help Centre','Kituo cha Msaada']};
+ const headings={memberPanelOverview:['Overview','Muhtasari'],memberPanelBlood:['Blood Groups','Makundi ya Damu'],memberPanelRegional:['Regional View','Muonekano wa Mikoa'], memberPanelIncoming:['Incoming Contact Requests','Maombi Yaliyopokelewa'],memberPanelOutgoing:['My Contact Requests','Maombi Yangu ya Mawasiliano'],memberPanelAccount:['Account Settings','Mipangilio ya Akaunti'],memberPanelHelp:['Help Centre','Kituo cha Msaada']};
  Object.entries(panels).forEach(([id,panel])=>{
   const [en,sw]=headings[id];const head=document.createElement('div');head.className='admin-screen-header';
   head.innerHTML='<h2 data-en="'+en+'" data-sw="'+sw+'">'+en+'</h2><button type="button" class="admin-screen-back" onclick="closeMemberMainWindow()" data-en="← Back to Dashboard" data-sw="← Rudi kwenye Dashibodi">← Back to Dashboard</button>';
@@ -1443,7 +1445,7 @@ function initializeMemberNavigation(){
  nav.querySelectorAll('button').forEach(button=>{button.classList.remove('active');button.setAttribute('aria-expanded','false');});
  root.dataset.navReady='1';
  // Search fields are added only to sections that contain searchable records or lists.
- addDashboardSearch(panels.memberPanelBlood,'#memberGeographyStats','Search region, district or Member ID');
+ addDashboardSearch(panels.memberPanelRegional,'#memberGeographyStats','Search region, district or Member ID');
  addDashboardSearch(panels.memberPanelIncoming,'#incomingRequestsBody','Search requester Member ID or status');
  addDashboardSearch(panels.memberPanelOutgoing,'#myRequestsBody','Search target Member ID or status');
  addDashboardSearch(panels.memberPanelHelp,'#mySupportMessages','Search subject, message or status');
