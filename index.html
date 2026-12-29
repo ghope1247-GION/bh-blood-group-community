@@ -238,7 +238,8 @@ const SUPABASE_URL="https://gvkxlilqniedzzmdrfck.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_slmz-OVbNqQWzNPTLoDxRQ_tGdlJgQn";
 const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 let sb=null;if(configured&&window.supabase)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let currentLanguage="en",currentUser=null,currentUserRole=null,currentUserIsOwner=false;
+let currentLanguage="en",currentUser=null,currentUserRole=null,currentUserIsOwner=false,currentMemberVerified=false;
+const memberPendingStyle=document.createElement("style");memberPendingStyle.textContent="#dashboard.member-pending-lock > :not(h2.section-title):not(#memberPendingVerificationNotice){display:none!important}#dashboard.member-pending-lock #memberPendingVerificationNotice{display:block!important}";document.head.appendChild(memberPendingStyle);
 const DOCUMENTS_BUCKET="membership-documents";
 const MAX_DOCUMENT_BYTES=5*1024*1024;
 let pendingRegistrationDocument=null;
@@ -679,6 +680,31 @@ async function loadMemberNotifications(){
  finally{if(refresh)refresh.disabled=false;}
 }
 
+function applyMemberVerificationGate(profile){
+ const root=document.getElementById("dashboard");if(!root)return;
+ const verified=profile?((profile.role==="member"&&(profile.verification_status||"pending").toLowerCase()==="verified")):currentMemberVerified;
+ currentMemberVerified=verified;
+ const nav=root.querySelector("#memberDashboardNav"),toolbar=root.querySelector(".notification-toolbar");
+ let notice=document.getElementById("memberPendingVerificationNotice");
+ if(!verified){
+  root.classList.add("member-pending-lock");
+  if(nav)nav.setAttribute("aria-hidden","true");
+  if(toolbar)toolbar.setAttribute("aria-hidden","true");
+  if(!notice){
+   notice=document.createElement("section");notice.id="memberPendingVerificationNotice";notice.className="card";
+   notice.style.cssText="margin:20px 0;padding:24px;border-left:5px solid #d69e2e";
+   notice.innerHTML='<h3 data-en="Account verification pending" data-sw="Uhakiki wa akaunti unasubiri">Account verification pending</h3><p data-en="Your account is awaiting verification by BH Community administrators. Member dashboard features will become available after your account is verified." data-sw="Akaunti yako inasubiri kuthibitishwa na wasimamizi wa BH Community. Sehemu za Member Dashboard zitafunguka baada ya akaunti yako kuthibitishwa.">Your account is awaiting verification by BH Community administrators. Member dashboard features will become available after your account is verified.</p><p><strong data-en="Status: Pending" data-sw="Hali: Inasubiri">Status: Pending</strong></p><button type="button" class="secondary" onclick="signOut()" data-en="Log Out" data-sw="Toka">Log Out</button>';
+   const heading=root.querySelector("h2.section-title");if(heading)heading.insertAdjacentElement("afterend",notice);else root.prepend(notice);
+  }
+  notice.classList.remove("hidden");
+  if(typeof applyLanguage==="function")applyLanguage();
+ }else{
+  root.classList.remove("member-pending-lock");
+  if(nav)nav.removeAttribute("aria-hidden");
+  if(toolbar)toolbar.removeAttribute("aria-hidden");
+  if(notice)notice.classList.add("hidden");
+ }
+}
 async function loadDashboard(user){
  if(!sb||!user)return;
  currentUser=user;
@@ -691,6 +717,7 @@ async function loadDashboard(user){
    message("loginMessage","This account is currently suspended. Please contact BH Community Support.","error");showPage("login");return;
   }
   currentUserRole=profile.role||null;
+  currentMemberVerified=(profile.role==="member"&&(profile.verification_status||"pending").toLowerCase()==="verified");
   currentUserIsOwner=false;
   try{const {data:ownerFlag,error:ownerError}=await sb.rpc("is_bh_super_admin");if(ownerError)throw ownerError;currentUserIsOwner=ownerFlag===true;}catch(ownerCheckError){console.warn("Owner status could not be confirmed; destructive controls remain hidden.",ownerCheckError);}
   const deletionCard=document.getElementById("accountDeletionCard");if(deletionCard)deletionCard.classList.toggle("hidden",profile.role!=="member");
@@ -713,7 +740,8 @@ async function loadDashboard(user){
   document.getElementById("memberStatus").textContent=profile.verification_status||"Pending";
   document.getElementById("memberBlood").textContent=blood;
   showPage("dashboard",{resetHistory:true});
-  await Promise.all([loadBloodDirectory("bloodDirectory"),loadCommunityGeography("memberGeographyStats"),loadMyContactRequests(),loadIncomingContactRequests(),loadMySupportMessages(),loadMemberNotifications(),profile.role==="member"?loadAccountDeletionStatus():Promise.resolve(),profile.role==="member"?loadMyProfile():Promise.resolve(),profile.role==="member"?loadMyProfileChangeRequests():Promise.resolve()]);
+  applyMemberVerificationGate(profile);
+  if(currentMemberVerified){await Promise.all([loadBloodDirectory("bloodDirectory"),loadCommunityGeography("memberGeographyStats"),loadMyContactRequests(),loadIncomingContactRequests(),loadMySupportMessages(),loadMemberNotifications(),profile.role==="member"?loadAccountDeletionStatus():Promise.resolve(),profile.role==="member"?loadMyProfile():Promise.resolve(),profile.role==="member"?loadMyProfileChangeRequests():Promise.resolve()]);}
  }catch(err){console.error("Dashboard loading failed:",err);alert(err.message||"Dashboard could not be loaded. Please try again.");}
 }
 
@@ -1467,6 +1495,7 @@ function openMemberHelpCenter(){
 }
 function showMemberMainTab(panelId){
  const root=document.getElementById('dashboard');if(!root)return;
+ if(!currentMemberVerified){applyMemberVerificationGate();return;}
  const panel=document.getElementById(panelId);if(!panel)return;
  const nav=root.querySelector('#memberDashboardNav');
  const windowHost=document.getElementById('memberSectionWindow');if(!windowHost)return;
